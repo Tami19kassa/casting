@@ -1,0 +1,6 @@
+{
+  "name": "Casting & Talent Workspace",
+  "description": "A professional double-sided casting workspace connecting actors showcasing reels/stats with casting directors via advanced search engines, audition calendars, and application trackers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
