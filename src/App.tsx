@@ -50,6 +50,7 @@ function MainAppShell() {
   // Onboarding handles for the multi-step registration wizardry
   const [actorOnboardingEmail, setActorOnboardingEmail] = useState<string | null>(null);
   const [directorOnboardingEmail, setDirectorOnboardingEmail] = useState<string | null>(null);
+  const [focusedPortal, setFocusedPortal] = useState<"actor" | "director">("actor");
 
   const loginAsDirector = () => {
     // If the email is the standard seeded Jordan Kael, bypass security and enter directly
@@ -128,9 +129,6 @@ function MainAppShell() {
   }
 
   if (activeLayout === "landing") {
-    // Determine which form the user is actively using based on local interaction
-    const [focusedPortal, setFocusedPortal] = useState<"actor" | "director">("actor");
-
     const triggerSubmit = () => {
       if (focusedPortal === "actor") {
         loginAsActor();
