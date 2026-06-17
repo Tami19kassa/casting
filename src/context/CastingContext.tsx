@@ -22,6 +22,7 @@ interface CastingContextType {
   role: "actor" | "director";
   setRole: (role: "actor" | "director") => void;
   currentActorId: string;
+  setCurrentActorId: (id: string) => void;
   actors: ActorProfile[];
   projects: Project[];
   applications: Application[];
@@ -30,6 +31,7 @@ interface CastingContextType {
   auditions: AuditionSession[];
   
   // Actor Actions
+  createActor: (profileData: Pick<ActorProfile, "name" | "email">) => void;
   updateProfile: (profile: Partial<ActorProfile>) => void;
   updateStats: (stats: ActorStats) => void;
   addCredit: (credit: Omit<Credit, "id">) => void;
@@ -441,7 +443,7 @@ export const CastingProvider: React.FC<{ children: React.ReactNode }> = ({ child
     return (localStorage.getItem("cast_role") as "actor" | "director") || "actor";
   });
 
-  const [currentActorId] = useState<string>("actor-1");
+  const [currentActorId, setCurrentActorId] = useState<string>("actor-1");
 
   const [actors, setActors] = useState<ActorProfile[]>(() => {
     const data = localStorage.getItem("cast_actors");
@@ -560,6 +562,44 @@ export const CastingProvider: React.FC<{ children: React.ReactNode }> = ({ child
   }, [auditions]);
 
   // Actor Actions
+  const createActor = (profileData: Pick<ActorProfile, "name" | "email">) => {
+    const newActorId = `actor-${Date.now()}`;
+    const newActor: ActorProfile = {
+      id: newActorId,
+      name: profileData.name,
+      title: "New Talent",
+      email: profileData.email,
+      phone: "",
+      avatar: "https://images.unsplash.com/photo-1511367461989-f85a21fda167?auto=format&fit=crop&w=300&h=300",
+      photos: [],
+      showreels: [],
+      audioClips: [],
+      stats: {
+        playableAgeMin: 18,
+        playableAgeMax: 25,
+        heightFt: 5,
+        heightIn: 8,
+        eyeColor: "Brown",
+        hairColor: "Brown",
+        bodyType: "Average",
+        ethnicity: "",
+        unionStatus: "Non-Union",
+        languages: ["English"],
+        accents: [],
+        specialTalents: []
+      },
+      credits: [],
+      representation: {
+        agency: "",
+        agentName: "",
+        agentEmail: "",
+        agentPhone: ""
+      }
+    };
+    setActors((prev) => [...prev, newActor]);
+    setCurrentActorId(newActorId);
+  };
+
   const updateProfile = (profileData: Partial<ActorProfile>) => {
     setActors((prev) =>
       prev.map((act) =>
@@ -949,12 +989,14 @@ export const CastingProvider: React.FC<{ children: React.ReactNode }> = ({ child
         role,
         setRole,
         currentActorId,
+        setCurrentActorId,
         actors,
         projects,
         applications,
         messages,
         lightboxes,
         auditions,
+        createActor,
         updateProfile,
         updateStats,
         addCredit,

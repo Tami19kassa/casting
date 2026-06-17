@@ -1047,6 +1047,44 @@ async function startServer() {
     }
   });
 
+  // --- API ROUTE: Reset database ---
+  app.post("/api/db/reset", async (req, res) => {
+    try {
+      if (!isDbConnected || !pool) {
+        inMemoryDb.actors = [];
+        inMemoryDb.projects = [];
+        inMemoryDb.applications = [];
+        inMemoryDb.messages = [];
+        inMemoryDb.lightboxes = [];
+        inMemoryDb.auditions = [];
+        return res.json({ status: "success" });
+      }
+
+      console.log("DB Reset: Truncating all tables...");
+      const connection = await pool.getConnection();
+      try {
+        await connection.beginTransaction();
+        await connection.query("DELETE FROM applications");
+        await connection.query("DELETE FROM auditions");
+        await connection.query("DELETE FROM messages");
+        await connection.query("DELETE FROM lightboxes");
+        await connection.query("DELETE FROM roles");
+        await connection.query("DELETE FROM projects");
+        await connection.query("DELETE FROM actors");
+        await connection.commit();
+        res.json({ status: "success" });
+      } catch (txErr: any) {
+        await connection.rollback();
+        throw txErr;
+      } finally {
+        connection.release();
+      }
+    } catch (err: any) {
+      console.error("Error resetting TiDB Cloud database:", err);
+      res.status(500).json({ error: err.message });
+    }
+  });
+
   // --- API ROUTE: Script Ingestion Analysis ---
   app.post("/api/ai/analyze-script", async (req, res) => {
     try {

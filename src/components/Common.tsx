@@ -14,35 +14,51 @@ interface AudioPlayerProps {
 }
 
 export const SimulatedAudioPlayer: React.FC<AudioPlayerProps> = ({ title, url, duration }) => {
+  const audioRef = useRef<HTMLAudioElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [progress, setProgress] = useState(0);
-  const intervalRef = useRef<NodeJS.Timeout | null>(null);
+  const [durationSecs, setDurationSecs] = useState(0);
 
   useEffect(() => {
-    if (isPlaying) {
-      intervalRef.current = setInterval(() => {
-        setProgress((p) => {
-          if (p >= 100) {
-            setIsPlaying(false);
-            if (intervalRef.current) clearInterval(intervalRef.current);
-            return 0;
-          }
-          return p + 2;
-        });
-      }, 500);
-    } else {
-      if (intervalRef.current) {
-        clearInterval(intervalRef.current);
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    const handleTimeUpdate = () => {
+      if (audio.duration) {
+        setProgress((audio.currentTime / audio.duration) * 100);
       }
-    }
+    };
+    
+    const handleLoadedMetadata = () => {
+      setDurationSecs(audio.duration);
+    };
+
+    const handleEnded = () => {
+      setIsPlaying(false);
+      setProgress(0);
+    };
+
+    audio.addEventListener("timeupdate", handleTimeUpdate);
+    audio.addEventListener("loadedmetadata", handleLoadedMetadata);
+    audio.addEventListener("ended", handleEnded);
 
     return () => {
-      if (intervalRef.current) clearInterval(intervalRef.current);
+      audio.removeEventListener("timeupdate", handleTimeUpdate);
+      audio.removeEventListener("loadedmetadata", handleLoadedMetadata);
+      audio.removeEventListener("ended", handleEnded);
     };
-  }, [isPlaying]);
+  }, []);
 
   const togglePlay = () => {
-    setIsPlaying(!isPlaying);
+    if (audioRef.current) {
+      if (isPlaying) {
+        audioRef.current.pause();
+      } else {
+        // Simple error handling in case the URL is unplayable or blocked by CORS
+        audioRef.current.play().catch(e => console.error("Playback failed", e));
+      }
+      setIsPlaying(!isPlaying);
+    }
   };
 
   const handleProgressBarClick = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -50,11 +66,16 @@ export const SimulatedAudioPlayer: React.FC<AudioPlayerProps> = ({ title, url, d
     const clickX = e.clientX - rect.left;
     const width = rect.width;
     const newProgress = Math.min(Math.max((clickX / width) * 100, 0), 100);
+    
+    if (audioRef.current && audioRef.current.duration) {
+      audioRef.current.currentTime = (newProgress / 100) * audioRef.current.duration;
+    }
     setProgress(newProgress);
   };
 
   return (
     <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col gap-3 shadow-xs hover:shadow-sm transition-all">
+      <audio ref={audioRef} src={url} preload="metadata" />
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <button
@@ -119,56 +140,75 @@ interface ShowreelPlayerProps {
 }
 
 export const InteractiveReelPlayer: React.FC<ShowreelPlayerProps> = ({ title, url, timestamps }) => {
+  const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [currentTime, setCurrentTime] = useState(0); // in seconds
-  const [duration] = useState(130); // Simulated 2min 10sec duration
+  const [currentTime, setCurrentTime] = useState(0); 
+  const [duration, setDuration] = useState(0); 
   const [selectedScene, setSelectedScene] = useState<string>("");
-  const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Parse "MM:SS" of timestamp to second integer
-  const parseTimeToSeconds = (timeStr: string): number => {
-    const parts = timeStr.split(":");
-    if (parts.length === 2) {
-      return parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
-    }
-    return 0;
-  };
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const handleTimeUpdate = () => {
+      setCurrentTime(video.currentTime);
+    };
+
+    const handleLoadedMetadata = () => {
+      setDuration(video.duration || 0);
+    };
+
+    const handleEnded = () => {
+      setIsPlaying(false);
+    };
+
+    video.addEventListener("timeupdate", handleTimeUpdate);
+    video.addEventListener("loadedmetadata", handleLoadedMetadata);
+    video.addEventListener("ended", handleEnded);
+
+    return () => {
+      video.removeEventListener("timeupdate", handleTimeUpdate);
+      video.removeEventListener("loadedmetadata", handleLoadedMetadata);
+      video.removeEventListener("ended", handleEnded);
+    };
+  }, []);
 
   const jumpToTimestamp = (timeStr: string, note: string) => {
-    const seconds = parseTimeToSeconds(timeStr);
-    setCurrentTime(seconds);
-    setSelectedScene(note);
-    setIsPlaying(true);
+    const parts = timeStr.split(":");
+    const seconds = parts.length === 2 ? parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10) : 0;
+    
+    if (videoRef.current) {
+      videoRef.current.currentTime = seconds;
+      videoRef.current.play().catch(e => console.error("Playback failed", e));
+      setIsPlaying(true);
+      setSelectedScene(note);
+    }
   };
 
   const formatSecondsStr = (totalSecs: number): string => {
+    if (!totalSecs || isNaN(totalSecs)) return "0:00";
     const m = Math.floor(totalSecs / 60);
     const s = Math.floor(totalSecs % 60);
     return `${m}:${s < 10 ? "0" : ""}${s}`;
   };
 
-  useEffect(() => {
-    if (isPlaying) {
-      intervalRef.current = setInterval(() => {
-        setCurrentTime((prev) => {
-          if (prev >= duration) {
-            setIsPlaying(false);
-            if (intervalRef.current) clearInterval(intervalRef.current);
-            return 0;
-          }
-          return prev + 1;
-        });
-      }, 1000);
-    } else {
-      if (intervalRef.current) clearInterval(intervalRef.current);
+  const togglePlay = () => {
+    if (videoRef.current) {
+      if (isPlaying) {
+        videoRef.current.pause();
+      } else {
+        videoRef.current.play().catch(e => console.error("Playback failed", e));
+      }
+      setIsPlaying(!isPlaying);
     }
-    return () => {
-      if (intervalRef.current) clearInterval(intervalRef.current);
-    };
-  }, [isPlaying, duration]);
+  };
 
   const handleScrubberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setCurrentTime(parseInt(e.target.value, 10));
+    const time = parseInt(e.target.value, 10);
+    if (videoRef.current) {
+      videoRef.current.currentTime = time;
+    }
+    setCurrentTime(time);
   };
 
   return (
@@ -185,58 +225,48 @@ export const InteractiveReelPlayer: React.FC<ShowreelPlayerProps> = ({ title, ur
 
       {/* Screen Frame */}
       <div className="relative aspect-video bg-black flex flex-col items-center justify-center overflow-hidden group">
-        {/* Dynamic Canvas Background Simulation of video */}
+        <video 
+          ref={videoRef}
+          src={url}
+          className="w-full h-full object-contain absolute inset-0 z-0"
+          controls={false}
+          onClick={togglePlay}
+        />
+        
+        {/* Dynamic Fallback if URL is empty or broken but handled mostly natively. We can overlay logic. */}
         {isPlaying ? (
-          <div className="p-6 text-center z-10 select-none animate-pulse">
-            <div className="w-16 h-16 bg-slate-800/80 rounded-full flex items-center justify-center mx-auto mb-3">
-              <FastForward className="w-7 h-7 text-white animate-bounce-slow" />
-            </div>
-            <p className="text-sm font-mono tracking-wider font-semibold text-rose-400">
-              {selectedScene ? `SCENE: "${selectedScene}"` : "CURRENT: INT. SCENE DEMO PLAY"}
-            </p>
-            <p className="text-xs text-slate-500 mt-1">Simulated Dynamic Frame Render</p>
+          <div className="absolute top-4 left-4 z-10 pointer-events-none">
+            {selectedScene && (
+              <p className="text-sm font-mono tracking-wider font-semibold text-rose-400 drop-shadow-md">
+                SCENE: "{selectedScene}"
+              </p>
+            )}
           </div>
         ) : (
-          <div className="text-center z-10 py-10 selection:bg-none">
+          <div className="absolute inset-0 flex flex-col items-center justify-center z-10 bg-black/40 group-hover:bg-black/50 transition-all">
             <button
-              onClick={() => setIsPlaying(true)}
+              onClick={togglePlay}
               className="w-16 h-16 bg-rose-600 hover:bg-rose-500 text-white rounded-full flex items-center justify-center font-medium shadow-md shadow-rose-900/40 transform hover:scale-105 transition-all outline-none"
-              id={`btn-play-reel-${title.toLowerCase().replace(/\s+/g, "-")}`}
             >
               <Play className="w-6 h-6 fill-current ml-1" />
             </button>
-            <p className="text-sm mt-3 font-semibold tracking-wide text-slate-300">Click to Play Reel</p>
-            <p className="text-xs text-slate-500 max-w-xs mx-auto mt-1">
-              Supports Direct Video feeds & Time stamps
-            </p>
+            <p className="text-sm mt-3 font-semibold tracking-wide text-white drop-shadow-md">Click to Play Reel</p>
           </div>
-        )}
-
-        {/* Backdrop color filter simulator */}
-        <div
-          className={`absolute inset-0 transition-opacity duration-700 bg-slate-950/80 ${
-            isPlaying ? "opacity-30" : "opacity-75"
-          }`}
-        />
-
-        {/* Ambient video simulation lights */}
-        {isPlaying && (
-          <div className="absolute inset-0 bg-gradient-to-tr from-rose-900/10 via-amber-900/5 to-emerald-950/10 mix-blend-color-dodge animate-pulse pointer-events-none" />
         )}
       </div>
 
       {/* Control Scrubber */}
       <div className="p-3 bg-slate-950 border-t border-slate-800 flex items-center gap-3">
         <button
-          onClick={() => setIsPlaying(!isPlaying)}
-          className="text-white hover:text-rose-500 transition-colors focus:outline-hidden"
+          onClick={togglePlay}
+          className="text-white hover:text-rose-500 transition-colors focus:outline-hidden z-10 relative"
         >
           {isPlaying ? <Pause className="w-5 h-5 fill-current" /> : <Play className="w-5 h-5 fill-current" />}
         </button>
         <input
           type="range"
           min={0}
-          max={duration}
+          max={duration || 100}
           value={currentTime}
           onChange={handleScrubberChange}
           className="flex-1 h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-rose-500 focus:outline-hidden"

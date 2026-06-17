@@ -23,8 +23,9 @@ import {
 } from "lucide-react";
 
 function MainAppShell() {
-  const { role, setRole, dbStatus } = useCasting();
+  const { role, setRole, dbStatus, actors, setCurrentActorId, createActor } = useCasting();
   const [activeLayout, setActiveLayout] = useState<"landing" | "actor" | "director">("landing");
+  const [isResetting, setIsResetting] = useState(false);
   
   // Quick pre-filled simulations for the interactive credentials box
   const [directorEmail, setDirectorEmail] = useState("jordan.kael@elysiumcreative.com");
@@ -36,8 +37,29 @@ function MainAppShell() {
   };
 
   const loginAsActor = () => {
+    const existing = actors.find(a => a.email.toLowerCase() === actorEmail.toLowerCase());
+    if (existing) {
+      setCurrentActorId(existing.id);
+    } else {
+      const parts = actorEmail.split('@');
+      let name = parts[0].replace(/\./g, ' ');
+      name = name.charAt(0).toUpperCase() + name.slice(1);
+      createActor({ name, email: actorEmail });
+    }
     setRole("actor");
     setActiveLayout("actor");
+  };
+
+  const overrideReset = async () => {
+    if (!confirm("Are you sure you want to clear all data? This cannot be undone.")) return;
+    setIsResetting(true);
+    try {
+      await fetch("/api/db/reset", { method: "POST" });
+      window.location.reload();
+    } catch (e) {
+      console.error(e);
+      setIsResetting(false);
+    }
   };
 
   if (activeLayout === "landing") {
@@ -62,6 +84,13 @@ function MainAppShell() {
             </div>
 
             <div className="flex items-center gap-3">
+              <button 
+                onClick={overrideReset}
+                disabled={isResetting}
+                className="text-[10px] uppercase font-mono font-bold text-red-500 border border-red-900/50 bg-red-950/20 px-2.5 py-1 rounded-full hover:bg-red-900/50 transition-colors disabled:opacity-50"
+              >
+                {isResetting ? "Resetting..." : "Reset System DB"}
+              </button>
               {dbStatus?.isConnected ? (
                 <span className="flex items-center gap-1.5 text-[10px] font-bold text-amber-500 bg-amber-950/40 border border-amber-900 px-2.5 py-1 rounded-full font-mono uppercase whitespace-nowrap">
                   <span className="w-1.5 h-1.5 bg-amber-400 rounded-full animate-pulse" />

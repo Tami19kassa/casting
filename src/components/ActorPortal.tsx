@@ -128,10 +128,28 @@ export const ActorPortal: React.FC = () => {
   const [selfTapeUrlInput, setSelfTapeUrlInput] = useState("");
 
   // Stats Form state
-  const [statsForm, setStatsForm] = useState({ ...actor.stats });
+  const [statsForm, setStatsForm] = useState(actor?.stats || {
+    playableAgeMin: 18,
+    playableAgeMax: 25,
+    heightFt: 5,
+    heightIn: 8,
+    eyeColor: "Brown",
+    hairColor: "Brown",
+    bodyType: "Average",
+    ethnicity: "",
+    unionStatus: "Non-Union",
+    languages: ["English"],
+    accents: [],
+    specialTalents: []
+  });
 
   // Rep Form state
-  const [repForm, setRepForm] = useState({ ...actor.representation });
+  const [repForm, setRepForm] = useState(actor?.representation || {
+    agency: "",
+    agentName: "",
+    agentEmail: "",
+    agentPhone: ""
+  });
 
   // Stateful drop & upload simulations values
   const [isDraggingPhoto, setIsDraggingPhoto] = useState(false);
@@ -144,6 +162,14 @@ export const ActorPortal: React.FC = () => {
     setSaveSuccess(msg);
     setTimeout(() => setSaveSuccess(null), 3500);
   };
+
+  if (!actor) {
+    return (
+      <div className="min-h-screen bg-zinc-950 text-white flex items-center justify-center">
+        <p>Loading or initializing profile...</p>
+      </div>
+    );
+  }
 
   const handleStatsSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -181,46 +207,61 @@ export const ActorPortal: React.FC = () => {
     triggerSuccess("Headshot added to media portfolio!");
   };
 
-  // Drag & drop Photo simulation
+  const processPhotoUpload = (file: File) => {
+    setIsUploadingMedia(true);
+    setPhotoProgress(0);
+
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      let current = 0;
+      const interval = setInterval(() => {
+        // visually simulate progress
+        current += Math.floor(Math.random() * 20) + 12;
+        if (current >= 100) {
+          current = 100;
+          setPhotoProgress(100);
+          clearInterval(interval);
+          setTimeout(() => {
+            const dataUrl = event.target?.result as string;
+            if (dataUrl) {
+              addPhoto(dataUrl);
+              triggerSuccess(`Successfully uploaded "${file.name}" to headshots gallery!`);
+            }
+            setIsUploadingMedia(false);
+            setPhotoProgress(null);
+          }, 300);
+        } else {
+          setPhotoProgress(current);
+        }
+      }, 100);
+    };
+    reader.onerror = () => {
+      setIsUploadingMedia(false);
+      setPhotoProgress(null);
+      // Optional trigger Error
+    };
+    // To prevent oversized bases64 strings, we could resize. But for now readAsDataURL is okay for thumbnails/photos. 
+    // Usually, we'd compress it on client side.
+    if (file) {
+      reader.readAsDataURL(file);
+    }
+  };
+
+  // Drag & drop Photo implementation
   const handlePhotoDrop = (e: React.DragEvent) => {
     e.preventDefault();
     setIsDraggingPhoto(false);
     const files = e.dataTransfer.files;
-    const name = files.length > 0 ? files[0].name : "headshot_capture.png";
-    simulatePhotoUpload(name);
+    if (files.length > 0) {
+      processPhotoUpload(files[0]);
+    }
   };
 
   const handlePhotoSelectCustom = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files;
     if (files && files.length > 0) {
-      simulatePhotoUpload(files[0].name);
+      processPhotoUpload(files[0]);
     }
-  };
-
-  const simulatePhotoUpload = (fileName: string) => {
-    setIsUploadingMedia(true);
-    setPhotoProgress(0);
-    let current = 0;
-    const interval = setInterval(() => {
-      // faster increments
-      current += Math.floor(Math.random() * 20) + 12;
-      if (current >= 100) {
-        current = 100;
-        setPhotoProgress(100);
-        clearInterval(interval);
-        setTimeout(() => {
-          // Curated diverse portraits
-          const seed = Math.floor(Math.random() * 900) + 100;
-          const newPhoto = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=600&h=800&sig=" + seed;
-          addPhoto(newPhoto);
-          setIsUploadingMedia(false);
-          setPhotoProgress(null);
-          triggerSuccess(`Successfully uploaded "${fileName}" to headshots gallery!`);
-        }, 500);
-      } else {
-        setPhotoProgress(current);
-      }
-    }, 150);
   };
 
   // AI Resume PDF Ingestion parser call
@@ -228,12 +269,44 @@ export const ActorPortal: React.FC = () => {
     e.preventDefault();
     setIsDraggingResume(false);
     const files = e.dataTransfer.files;
-    const fileName = files.length > 0 ? files[0].name : "actor_resume.pdf";
+    if (files.length === 0) return;
     
-    // Choose a random preset for file dropping to show actual realistic output
-    const presets = [RESUME_PRESET_1, RESUME_PRESET_2, RESUME_PRESET_3];
-    const text = presets[Math.floor(Math.random() * presets.length)];
-    triggerResumeParsing(text, fileName);
+    const file = files[0];
+    const fileName = file.name;
+    
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const text = event.target?.result as string;
+      if (text) {
+        triggerResumeParsing(text, fileName);
+      }
+    };
+    reader.onerror = () => {
+      triggerSuccess("Failed to read the file. Please upload a plain text resume.");
+    };
+    
+    // In a real production app we'd parse the PDF binary into text on the server or use pdf.js.
+    // Here we read as text. If it is pdf, it will read binary gibberish, which Gemini might fail to parse.
+    reader.readAsText(file);
+  };
+
+  const handleResumeSelectCustom = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = e.target.files;
+    if (files && files.length > 0) {
+      const file = files[0];
+      const fileName = file.name;
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const text = event.target?.result as string;
+        if (text) {
+          triggerResumeParsing(text, fileName);
+        }
+      };
+      reader.onerror = () => {
+        triggerSuccess("Failed to read the file. Please upload a plain text resume.");
+      };
+      reader.readAsText(file);
+    }
   };
 
   const handleResumePresetClick = (presetText: string, presetName: string) => {
@@ -1188,14 +1261,21 @@ export const ActorPortal: React.FC = () => {
                 className={`md:col-span-3 border-2 border-dashed rounded-2xl p-8 flex flex-col items-center justify-center text-center transition-all relative overflow-hidden ${
                   isDraggingResume 
                     ? "border-amber-500 bg-amber-500/10 text-amber-400" 
-                    : "border-zinc-800 hover:border-zinc-700 bg-zinc-950/45 text-zinc-500"
+                    : "border-zinc-800 hover:border-zinc-700 bg-zinc-950/45 text-zinc-500 hover:text-zinc-400"
                 }`}
               >
-                <div className="z-10 cursor-pointer flex flex-col items-center">
+                <input 
+                  type="file" 
+                  accept=".txt,.csv,.pdf,.docx"
+                  onChange={handleResumeSelectCustom}
+                  className="hidden" 
+                  id="resume-file-input"
+                />
+                <label htmlFor="resume-file-input" className="z-10 cursor-pointer flex flex-col items-center w-full">
                   <FileText className="w-10 h-10 text-amber-500 mb-3" />
-                  <p className="text-sm font-black text-zinc-200">Drag your PDF/DOCX resume here</p>
-                  <p className="text-xs text-zinc-500 mt-1 font-mono">to let our AI auto-fill your physical profile & castings list</p>
-                </div>
+                  <p className="text-sm font-black text-zinc-200">Drag & Drop Resume</p>
+                  <p className="text-xs mt-1 font-mono">or click to browse local plain text (.txt) file</p>
+                </label>
 
                 {isParsingResume && (
                   <div className="absolute inset-0 bg-zinc-950/95 flex flex-col items-center justify-center">
