@@ -26,10 +26,12 @@ export interface ActorStats {
   hairColor: string;
   bodyType: string;
   ethnicity: string;
-  unionStatus: "SAG-AFTRA" | "AEA (Equity)" | "SAG-Eligible" | "Non-Union";
+  unionStatus: string;
   languages: string[];
   accents: string[];
   specialTalents: string[];
+  region?: string;
+  subCity?: string;
 }
 
 export interface Credit {

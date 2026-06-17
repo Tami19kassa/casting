@@ -45,280 +45,261 @@ const inMemoryDb = {
   actors: [
     {
       id: "actor-1",
-      name: "Marcus Vance",
-      title: "Screen, Stage & Voice Talent",
-      email: "marcus.vance@agency.com",
-      phone: "+1 (555) 321-7890",
-      avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=300&h=300",
+      name: "Selamawit Kebede",
+      title: "Award-Winning Amharic & English Dramatic Talent",
+      email: "selamawit.kebede@ethioagency.com",
+      phone: "+251911223344",
+      avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=300&h=300",
       photos: [
-        "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=500&h=600",
-        "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=500&h=600",
-        "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&q=80&w=500&h=600"
+        "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=500&h=600",
+        "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=500&h=600"
       ],
       showreels: [
         {
           id: "reel-1",
-          title: "Dramatic Reel 2026",
+          title: "Drama & Monologue Reel 2026",
           url: "https://www.w3schools.com/html/mov_bbb.mp4",
           timestamps: [
-            { time: "0:05", note: "Opening monologue in courtroom drama" },
-            { time: "0:45", note: "Climactic argument scene" }
+            { time: "0:05", note: "Opening scene in National Theatre production" },
+            { time: "0:45", note: "Climactic family argument in Bole apartment" }
           ]
         }
       ],
       audioClips: [
         {
           id: "audio-1",
-          title: "Commercial Voiceover Demo",
+          title: "Commercial Voiceover Demo (Amharic)",
           url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
           duration: "1:02"
         },
         {
           id: "audio-2",
-          title: "Video Game Companion Voice",
+          title: "Audiobook Narration (English)",
           url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
           duration: "0:45"
         }
       ],
       stats: {
-        playableAgeMin: 28,
-        playableAgeMax: 38,
-        heightFt: 6,
-        heightIn: 1,
-        eyeColor: "Hazel",
-        hairColor: "Dark Brown",
-        bodyType: "Athletic",
-        ethnicity: "Multiracial / Black",
-        unionStatus: "SAG-AFTRA",
-        languages: ["English (Native)", "Spanish (Conversational)"],
-        accents: ["General American", "Received Pronunciation (RP)", "Southern US"],
-        specialTalents: ["Martial Arts (Belt in Krav Maga)", "Stage Combat", "Baritone Vocal Range", "Motorcycle License"]
+        playableAgeMin: 22,
+        playableAgeMax: 32,
+        heightFt: 5,
+        heightIn: 6,
+        eyeColor: "Dark Brown",
+        hairColor: "Black",
+        bodyType: "Slender",
+        ethnicity: "Ethiopian",
+        unionStatus: "Non-Union",
+        languages: ["Amharic", "English"],
+        accents: ["Ethiopian Accent", "General American"],
+        specialTalents: ["Traditional Eskesta Dance", "Poetry Slam Recital", "Ethio Jazz Piano", "Safaricom Voice Talent", "Daily Rate: 4,500 ETB / \u1265\u122d 4,500"]
       },
       credits: [
         {
           id: "cr-1",
-          category: "Film",
-          project: "Under the Concrete Canopy",
-          role: "Officer Miller (Supporting)",
-          director: "Julian Mendes",
-          productionCo: "Starlight Indie Pictures",
+          category: "Film" as const,
+          project: "Bole Chronicles",
+          role: "Selam (Lead)",
+          director: "Theresa Kassahun",
+          productionCo: "Sheger Indie Pictures",
           year: "2025"
         },
         {
           id: "cr-2",
-          category: "TV",
-          project: "District 9 Corridor",
-          role: "Kaelen (Guest Star - Ep 104 & 105)",
-          director: "Sarah Lindqvist",
-          productionCo: "Neon Stream Inc.",
+          category: "TV" as const,
+          project: "Kana TV Shola Drama",
+          role: "Lydia (Guest Star - Ep 50 & 51)",
+          director: "Daniel Lema",
+          productionCo: "Kana TV Network",
           year: "2024"
-        },
-        {
-          id: "cr-3",
-          category: "Theater",
-          project: "Hamlet",
-          role: "Laertes",
-          director: "Charles Vance",
-          productionCo: "Oak City Repertory",
-          year: "2023"
         }
       ],
       representation: {
-        agency: "Apex Talent Group",
-        agentName: "Sarah Stone",
-        agentEmail: "sstone@apextalent.com",
-        agentPhone: "+1 (555) 999-5231"
+        agency: "Abyssinia Casting Guild",
+        agentName: "Tariku Tesfaye",
+        agentEmail: "tt@abyssiniacasting.com",
+        agentPhone: "+251911998877"
       }
     },
     {
       id: "actor-2",
-      name: "Clara Tremblay",
-      title: "Classical Actress & Physical Performer",
-      email: "clara.tremblay@gmail.com",
-      phone: "+1 (555) 762-9844",
-      avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=300&h=300",
+      name: "Bekele Yosef",
+      title: "Versatile Action & Epic Drama Specialist",
+      email: "bekele.yosef@ethiocast.com",
+      phone: "+251701234567",
+      avatar: "https://images.unsplash.com/photo-1507591064344-4c6ce005b128?auto=format&fit=crop&q=80&w=300&h=300",
       photos: [
-        "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=500&h=600",
-        "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&q=80&w=500&h=600"
+        "https://images.unsplash.com/photo-1507591064344-4c6ce005b128?auto=format&fit=crop&q=80&w=500&h=600",
+        "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=500&h=600"
       ],
       showreels: [
         {
           id: "reel-2",
-          title: "Action & Comedy Reel",
+          title: "Action & Combat Highlights",
           url: "https://www.w3schools.com/html/mov_bbb.mp4",
           timestamps: [
-            { time: "0:12", note: "Physical comedy audition cut" },
-            { time: "0:38", note: "Sword combat sequence" }
+            { time: "0:12", note: "Battle choreography sequence" },
+            { time: "0:38", note: "Emotional interrogation scene" }
           ]
         }
       ],
       audioClips: [
         {
           id: "audio-3",
-          title: "Audiobook Narration Demo",
+          title: "Ethio Telecom Promo Voiceover",
           url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
           duration: "1:30"
         }
       ],
       stats: {
-        playableAgeMin: 22,
-        playableAgeMax: 30,
+        playableAgeMin: 26,
+        playableAgeMax: 36,
         heightFt: 5,
-        heightIn: 6,
-        eyeColor: "Green",
-        hairColor: "Red / Auburn",
-        bodyType: "Slender",
-        ethnicity: "Caucasian",
-        unionStatus: "AEA (Equity)",
-        languages: ["English (Native)", "French (Fluent)"],
-        accents: ["French Accent", "Mid-Atlantic", "Irish Accent"],
-        specialTalents: ["Classical Violin", "Ballet & Contemporary Dance", "Fencing", "Acrobatics"]
+        heightIn: 11,
+        eyeColor: "Brown",
+        hairColor: "Black",
+        bodyType: "Athletic",
+        ethnicity: "Ethiopian",
+        unionStatus: "Non-Union",
+        languages: ["Amharic", "Afaan Oromoo"],
+        accents: ["Ethiopian Accent", "Oromifa Influence Accent"],
+        specialTalents: ["Traditional Eskesta", "Horseback Riding", "Ethio Jazz Guitar", "Stage Combat", "Daily Rate: 6,000 ETB / \u1265\u122d 6,000"]
       },
       credits: [
         {
-          id: "cr-4",
-          category: "Theater",
-          project: "The Tempest",
-          role: "Miranda",
-          director: "Elena Rostova",
-          productionCo: "Royal Shakespeare Ensemble",
+          id: "cr-3",
+          category: "Film" as const,
+          project: "Yewendoch Guday 2",
+          role: "Tedla (Supporting)",
+          director: "Henok Ayele",
+          productionCo: "Sebastopol Cinema Co",
           year: "2025"
         },
         {
-          id: "cr-5",
-          category: "Film",
-          project: "Shattered Chateau",
-          role: "Adelle (Lead)",
-          director: "Francois Dupont",
-          productionCo: "CineGallic Films",
-          year: "2024"
+          id: "cr-4",
+          category: "TV" as const,
+          project: "EBC Welaita Road",
+          role: "Dawit (Lead)",
+          director: "Mulugeta Tesfaye",
+          productionCo: "Ethiopian Broadcasting Corp",
+          year: "2023"
         }
       ],
       representation: {
-        agency: "Global Talent Partners",
-        agentName: "Arthur Sterling",
-        agentEmail: "asterling@globaltalent.com",
-        agentPhone: "+1 (555) 443-1200"
+        agency: "Ethiopian Creative Guild",
+        agentName: "Seble Wolde",
+        agentEmail: "seble@ethiocreators.org",
+        agentPhone: "+251912445566"
       }
     },
     {
       id: "actor-3",
-      name: "Yuki Tanaka",
-      title: "Film, Musical & Commercial Talents",
-      email: "yuki.tanaka@talent.co.jp",
-      phone: "+1 (555) 888-2342",
-      avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=300&h=300",
+      name: "Samrawit Fikru",
+      title: "Theatrical Classical Queen & Modern Drama Sensation",
+      email: "samri.fik@gmail.com",
+      phone: "+251911990011",
+      avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=300&h=300",
       photos: [
-        "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=500&h=600",
-        "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80&w=500&h=600"
+        "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=500&h=600",
+        "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&q=80&w=500&h=600"
       ],
       showreels: [],
       audioClips: [
         {
           id: "audio-4",
-          title: "Singing Showcase (Musical)",
+          title: "Tigrinya Dialogue Reading",
           url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3",
           duration: "2:10"
         }
       ],
       stats: {
-        playableAgeMin: 25,
-        playableAgeMax: 35,
+        playableAgeMin: 24,
+        playableAgeMax: 34,
         heightFt: 5,
-        heightIn: 9,
+        heightIn: 7,
         eyeColor: "Dark Brown",
         hairColor: "Black",
         bodyType: "Average",
-        ethnicity: "Asian / East Asian",
-        unionStatus: "SAG-Eligible",
-        languages: ["English (Fluent)", "Japanese (Native)"],
-        accents: ["Japanese Accent", "California/West Coast"],
-        specialTalents: ["Tenor Vocals", "Hip-hop Dancing", "Skateboarding", "Acoustic Guitar"]
+        ethnicity: "Ethiopian",
+        unionStatus: "Non-Union",
+        languages: ["Amharic", "Tigrinya", "English"],
+        accents: ["Ethiopian Accent", "Tigrinya Influence Accent"],
+        specialTalents: ["Traditional Tigrinya Guayla Dance", "Traditional Eskesta", "Singer (Mezzo-Soprano)", "Daily Rate: 5,000 ETB / \u1265\u122d 5,000"]
       },
       credits: [
         {
-          id: "cr-6",
-          category: "Commercials",
-          project: "Chrono Watch Campaign",
-          role: "Main Athlete",
-          director: "Kenji Sato",
-          productionCo: "Tokyo AD Agency",
-          year: "2026"
-        },
-        {
-          id: "cr-7",
-          category: "Film",
-          project: "Neon Shadows",
-          role: "Kenji (Supporting)",
-          director: "Ridley Scott Jr.",
-          productionCo: "MegaCorp Cinematic",
-          year: "2025"
+          id: "cr-5",
+          category: "Theater" as const,
+          project: "Yeyeka Maed",
+          role: "Chaltu (Lead)",
+          director: "Zelalem Wolde",
+          productionCo: "Addis Theatre Ensemble",
+          year: "2024"
         }
       ],
       representation: {
-        agency: "NextGen Management",
-        agentName: "Miki Takahashi",
-        agentEmail: "miki@nextgenmgmt.com",
-        agentPhone: "+1 (555) 753-9510"
+        agency: "Sheger Casting Hub",
+        agentName: "Elias Kassa",
+        agentEmail: "elias@shegertalent.com",
+        agentPhone: "+251911556677"
       }
     }
   ],
   projects: [
     {
       id: "proj-1",
-      title: "Neon Horizon",
-      type: "Film",
-      description: "A cyberpunk noir indie feature film set in a subterranean city. Explores themes of corporate AI dependency, high-tech hacking, and human rediscovery in a world without organic sunlight.",
-      productionCompany: "Elysium Creative Films",
+      title: "Shola Chronicles",
+      type: "TV" as const,
+      description: "An evocative, high-production drama series set in the heart of Addis Ababa's historical Shola local market. Explores themes of entrepreneurial struggles, traditional coffee trade secrets, and family bonds. Budget: 250,000 ETB per season.",
+      productionCompany: "Kana TV Productions",
       castingDirector: "Jordan Kael",
-      status: "Active",
+      status: "Active" as const,
       roles: [
         {
           id: "role-1",
           projectId: "proj-1",
-          projectTitle: "Neon Horizon",
-          name: "Dex",
-          characterAgeMin: 28,
-          characterAgeMax: 38,
-          genderLook: "Male",
-          description: "A cynical, streetwise cyber-detective searching for a missing synthetic programmer. Must have a rugged, world-weary appeal, strong dramatic capacity, and physical presence for light stunt coordination.",
-          requiredSkills: ["Martial Arts", "Stage Combat"],
-          attachedSides: "SCENE 4 - OUTSIDE THE NEON CLUB\n\nDEX stands beneath the dripping coolant vents, collar turned up against the synthetic drizzle.\n\nDEX\n(gritty voice)\nYou told me the server was wiped. But directories don't lie, Vega.\n\nVEGA\n(from shadows)\nThey do when they're coded by ghosts."
+          projectTitle: "Shola Chronicles",
+          name: "Asnakech",
+          characterAgeMin: 22,
+          characterAgeMax: 32,
+          genderLook: "Female" as const,
+          description: "A determined, sharp-witted market supervisor who guards her family's centuries-old herbal recipes. Must deliver intense Amharic dramatic dialogue and have strong cultural expressions.",
+          requiredSkills: ["Traditional Eskesta", "Amharic Dialogues"],
+          attachedSides: "SCENE 4 - BESIDE THE SHOLA MERCHANDISE TABLES\n\nASNAKECH stands before the coffee scales. She doesn't look at the inspector.\n\nASNAKECH\n(intense lower tone)\nYou think this market respects paper and ink? Shola runs on blood, family, and Trust. If you charge us again, the entire union will boycott the morning roast. Tell your supervisor we are done paying double tribute."
         },
         {
           id: "role-2",
           projectId: "proj-1",
-          projectTitle: "Neon Horizon",
-          name: "Vega",
-          characterAgeMin: 22,
-          characterAgeMax: 30,
-          genderLook: "Female",
-          description: "An eccentric console operator and smuggler who deals in outdated floppy disks and holographic records. Fast-talking, quick-thinking, and deeply protective of her secret archive.",
-          requiredSkills: ["Acrobatics", "French Accent"],
-          attachedSides: "SCENE 4 - VEGA'S ARCHIVE LAB\n\nVEGA shuffles small glass capacitors on a metallic counter. She doesn't look at DEX.\n\nVEGA\nIf they find out you came here, they won't just disconnect me. They'll de-compile my entire sector.\n\nDEX\nThen tell me what was on that data crystal."
+          projectTitle: "Shola Chronicles",
+          name: "Girma",
+          characterAgeMin: 26,
+          characterAgeMax: 36,
+          genderLook: "Male" as const,
+          description: "A charismatic, smooth-talking coffee merchant with an Oromifa accent who coordinates local distribution. Must have strong physical presence and excellent regional dialogue skills.",
+          requiredSkills: ["Afaan Oromoo", "Amharic Dialogues"],
+          attachedSides: "SCENE 8 - KAFFA CORNER CAFE\n\nGIRMA wipes the mud from his boots. He slides the canvas bag across the table.\n\nGIRMA\nThis isn\'t just harvest of Jimma, Asnakech. This is selection from Harar highlands. Pay me the 30,000 ETB (\u1265\u122d 30,000) we agreed, and no Safaricom delivery fees will apply."
         }
       ]
     },
     {
       id: "proj-2",
-      title: "The Glass Garden",
-      type: "Theater",
-      description: "A poignant, dialogue-driven contemporary stage drama centering around a multi-generational family estate under foreclosure, and the secrets buried in their prized botanical conservatory.",
-      productionCompany: "Metropolitan Playhouse",
-      castingDirector: "Julian Mendes",
-      status: "Active",
+      title: "The Abay Epic",
+      type: "Film" as const,
+      description: "A poignant, historical feature film charting the lives of engineers and farmers along the Blue Nile river. Beautiful cinematic imagery, rich dialogues, and high dramatic stakes. Budget: \u1265\u122d 800,000.",
+      productionCompany: "Elysium Creative Films (Addis)",
+      castingDirector: "Jordan Kael",
+      status: "Active" as const,
       roles: [
         {
           id: "role-3",
           projectId: "proj-2",
-          projectTitle: "The Glass Garden",
-          name: "Sebastian",
+          projectTitle: "The Abay Epic",
+          name: "Young Engineer",
           characterAgeMin: 25,
           characterAgeMax: 35,
-          genderLook: "Any",
-          description: "The estranged sibling who returns with an acoustic guitar and a briefcase of legal documents. Needs classical poise, capability of playing a musical instrument, and great verbal agility for long theatrical monologues.",
-          requiredSkills: ["Acoustic Guitar", "Classical Violin"],
-          attachedSides: "ACT II, SCENE 1 - INNER SANCTUM\n\nSEBASTIAN strokes the dusty palm leaves.\n\nSEBASTIAN\nFather didn't build this greenhouse to grow orchids, Clara. He built it to lock out the sound of the traffic. To pretend that the concrete hadn't already reached our boundary stone. Look around."
+          genderLook: "Any" as const,
+          description: "A passionate surveyor mapping the Nile's gorge. Needs high vocal projection, confidence, and ability to handle dramatic classical monologues in Amharic.",
+          requiredSkills: ["Amharic Dialogues", "Poetry Slam Recital"],
+          attachedSides: "ACT II - EASTERN GORGE CLIFF\n\nENGINEER stares into the misty Abay canyon with binoculars.\n\nENGINEER\nDo you hear that roar? It is the river calling us. For generations we composed poems to its beauty, but today we write the bridges to cross it. Bring the surveying transit!"
         }
       ]
     }
@@ -327,13 +308,13 @@ const inMemoryDb = {
     {
       id: "app-1",
       actorId: "actor-1",
-      actorName: "Marcus Vance",
-      actorPhoto: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=300&h=300",
+      actorName: "Selamawit Kebede",
+      actorPhoto: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=300&h=300",
       projectId: "proj-1",
       roleId: "role-1",
-      roleName: "Dex",
-      projectTitle: "Neon Horizon",
-      status: "Shortlisted",
+      roleName: "Asnakech",
+      projectTitle: "Shola Chronicles",
+      status: "Shortlisted" as const,
       appliedDate: "2026-06-12",
       selfTapeUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
       selfTapeSubmitted: true
@@ -341,73 +322,64 @@ const inMemoryDb = {
     {
       id: "app-2",
       actorId: "actor-2",
-      actorName: "Clara Tremblay",
-      actorPhoto: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=300&h=300",
+      actorName: "Bekele Yosef",
+      actorPhoto: "https://images.unsplash.com/photo-1507591064344-4c6ce005b128?auto=format&fit=crop&q=80&w=300&h=300",
       projectId: "proj-1",
       roleId: "role-2",
-      roleName: "Vega",
-      projectTitle: "Neon Horizon",
-      status: "Applied",
+      roleName: "Girma",
+      projectTitle: "Shola Chronicles",
+      status: "Applied" as const,
       appliedDate: "2026-06-14"
     }
   ],
   messages: [
     {
       id: "msg-1",
-      sender: "director",
+      sender: "director" as const,
       senderName: "Jordan Kael (Casting Director)",
       actorId: "actor-1",
-      text: "Hi Marcus, thank you for your incredible reel! Your dramatic delivery in the courtroom clip is exactly the tone we're seeking for Dex. I have shortlisted you and attached the sides for Project 'Neon Horizon.' Let me know if you can record a self-tape by this Thursday.",
+      text: "Hi Selamawit, thank you for your spectacular reel! Your dramatic delivery in the coffee shop scene is exactly the Amharic cultural poise we are seeking for Asnakech in Shola Chronicles. I have shortlisted you and attached the sides. Let us know if you can record a self-tape submission soon.",
       timestamp: "2026-06-13T14:30:00Z",
       read: true
     },
     {
       id: "msg-2",
-      sender: "actor",
-      senderName: "Marcus Vance",
+      sender: "actor" as const,
+      senderName: "Selamawit Kebede",
       actorId: "actor-1",
-      text: "Hi Jordan! Thank you so much for reaching out. I'm incredibly excited about Neon Horizon—this role of Dex resonates deeply with me. I have just recorded the self-tape script you attached and submitted it directly to the dashboard. Looking forward to your thoughts!",
+      text: "Hi Jordan! Thank you so much for reaching out. I'm incredibly excited about Shola Chronicles—this role of Asnakech feels very close to home. I have just recorded the self-tape dialogues and submitted it directly. Looking forward to your feedback!",
       timestamp: "2026-06-14T09:15:00Z",
       read: true
-    },
-    {
-      id: "msg-3",
-      sender: "director",
-      senderName: "Jordan Kael (Casting Director)",
-      actorId: "actor-1",
-      text: "Wow Marcus, that was exceptionally fast. Watching your tape now—the posture and delivery are stellar! Let's schedule an audition. Feel free to pick a time slot in the calendar drawer.",
-      timestamp: "2026-06-14T11:45:00Z",
-      read: false
     }
   ],
   lightboxes: [
     {
       id: "lb-1",
-      name: "Shortlist for Dex (Neon Horizon)",
-      description: "Actors who have the physical presence and dramatic grit for the lead detective role.",
+      name: "Shortlist for Asnakech (Shola Chronicles)",
+      description: "Actors who have the physical presence and dramatic Amharic cultural grid for the lead market supervisor.",
       actorIds: ["actor-1"]
     },
     {
       id: "lb-2",
-      name: "Performers with Musical Skills",
-      description: "Actors who can play acoustic guitar or classical instruments on stage.",
-      actorIds: ["actor-2", "actor-3"]
+      name: "Performers with Eskesta Traditional Dancing Skills",
+      description: "Actors who can dance Eskesta professionally for the cultural celebration scenes.",
+      actorIds: ["actor-1", "actor-2", "actor-3"]
     }
   ],
   auditions: [
     {
       id: "aud-1",
       actorId: "actor-1",
-      actorName: "Marcus Vance",
+      actorName: "Selamawit Kebede",
       roleId: "role-1",
-      roleName: "Dex",
-      projectTitle: "Neon Horizon",
+      roleName: "Asnakech",
+      projectTitle: "Shola Chronicles",
       date: "2026-06-18",
       time: "10:30",
       durationMin: 30,
-      notes: "Zoom callbacks. Be prepared to run scene 4 twice, once adjusting for a colder, more menacing subtext.",
-      status: "Confirmed",
-      sidesAttached: "SCENE 4 - OUTSIDE THE NEON CLUB\n\nDEX stands beneath the dripping vents..."
+      notes: "Casting callbacks. Be prepared to run scene 4 twice, adjusting for an intense, determined, traditional posture.",
+      status: "Confirmed" as const,
+      sidesAttached: "SCENE 4 - BESIDE THE SHOLA MERCHANDISE TABLES\n\nASNAKECH stands before the coffee scales. She doesn't look at the inspector.\n\nASNAKECH\n(intense lower tone)\nYou think this market respects paper and ink? Shola runs on blood, family, and Trust."
     }
   ]
 };
@@ -538,6 +510,30 @@ async function setupDatabase() {
         notes TEXT,
         status VARCHAR(50),
         sidesAttached TEXT
+      )
+    `);
+
+    await pool.query(`
+      CREATE TABLE IF NOT EXISTS directors (
+        id VARCHAR(255) PRIMARY KEY,
+        name VARCHAR(255) NOT NULL,
+        email VARCHAR(255),
+        companyName VARCHAR(255),
+        tin VARCHAR(50),
+        subscriptionTier VARCHAR(50) DEFAULT 'Free',
+        paymentVerified BOOLEAN DEFAULT FALSE
+      )
+    `);
+
+    await pool.query(`
+      CREATE TABLE IF NOT EXISTS billing_transactions (
+        tx_ref VARCHAR(255) PRIMARY KEY,
+        directorId VARCHAR(255),
+        amount INT,
+        currency VARCHAR(10) DEFAULT 'ETB',
+        email VARCHAR(255),
+        status VARCHAR(50),
+        paymentDate VARCHAR(255)
       )
     `);
 
@@ -713,6 +709,284 @@ async function startServer() {
       database: dbConfig.database,
       mode: isDbConnected ? "tidb-cloud" : "server-in-memory-fallback"
     });
+  });
+
+  // --- API ROUTE: Get Dynamic Option Arrays and User Types ---
+  app.get("/api/options", async (req, res) => {
+    try {
+      let optionsData = null;
+      if (isDbConnected && pool) {
+        const [rows] = await pool.query("SELECT `value` FROM settings WHERE `key` = 'option_arrays'") as any[];
+        if (rows && rows.length > 0) {
+          optionsData = JSON.parse(rows[0].value);
+        }
+      }
+      
+      if (!optionsData) {
+        optionsData = {
+          userTypes: [
+            { id: "actor", label: "Represented Actor", icon: "User" },
+            { id: "director", label: "Casting Director", icon: "Building" }
+          ],
+          regions: [
+            "Addis Ababa", "Hawassa", "Adama", "Bahir Dar", "Dire Dawa", "Jimma", "Mekelle", "Gondar"
+          ],
+          subCities: [
+            "Bole", "Kirkos", "Yeka", "Arada", "Lideta", "Nifas Silk-Lafto", "Gullele", "Addis Ketema", "Kolfe Keranio", "Akaki Kality"
+          ],
+          languages: [
+            "Amharic", "Afaan Oromoo", "Tigrinya", "Somali", "Sidama", "Wolaytta", "Gurage", "English"
+          ]
+        };
+        
+        if (isDbConnected && pool) {
+          await pool.query(
+            "INSERT INTO settings (\`key\`, \`value\`) VALUES ('option_arrays', ?) ON DUPLICATE KEY UPDATE \`value\` = ?",
+            [JSON.stringify(optionsData), JSON.stringify(optionsData)]
+          );
+        }
+      }
+      
+      res.json(optionsData);
+    } catch (err: any) {
+      console.error("Options fetch error, returning fallback assets:", err);
+      res.json({
+        userTypes: [
+          { id: "actor", label: "Represented Actor", icon: "User" },
+          { id: "director", label: "Casting Director", icon: "Building" }
+        ],
+        regions: [
+          "Addis Ababa", "Hawassa", "Adama", "Bahir Dar", "Dire Dawa", "Jimma", "Mekelle", "Gondar"
+        ],
+        subCities: [
+          "Bole", "Kirkos", "Yeka", "Arada", "Lideta", "Nifas Silk-Lafto", "Gullele", "Addis Ketema", "Kolfe Keranio", "Akaki Kality"
+        ],
+        languages: [
+          "Amharic", "Afaan Oromoo", "Tigrinya", "Somali", "Sidama", "Wolaytta", "Gurage", "English"
+        ]
+      });
+    }
+  });
+
+  // --- API ROUTE: Chapa Payment Initialize ---
+  app.post("/api/payments/initialize", async (req, res) => {
+    const { amount, currency, email, first_name, mobile, tx_ref } = req.body;
+    console.log(`Initialising transaction ${tx_ref} for ${first_name} (${email}) - Amount: ${amount} ${currency || "ETB"}`);
+    
+    try {
+      const chapaSecretKey = process.env.CHAPA_SECRET_KEY;
+      if (chapaSecretKey) {
+        const response = await fetch("https://api.chapa.co/v1/transaction/initialize", {
+          method: "POST",
+          headers: {
+            "Authorization": `Bearer ${chapaSecretKey}`,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            amount,
+            currency: currency || "ETB",
+            email,
+            first_name,
+            phone_number: mobile,
+            tx_ref,
+            callback_url: `${process.env.APP_URL || "http://localhost:3000"}/api/payments/verify`,
+            return_url: `${process.env.APP_URL || "http://localhost:3000"}/?payment=success&tx_ref=${tx_ref}`
+          })
+        });
+        const data = await response.json();
+        if (data && data.status === "success") {
+          return res.json({
+            status: "success",
+            checkout_url: data.data.checkout_url
+          });
+        } else {
+          throw new Error(data.message || "Chapa initiation failure");
+        }
+      } else {
+        // High fidelity sandbox checkout simulation
+        const checkout_url = `/checkout-simulator?tx_ref=${tx_ref}&amount=${amount}&email=${encodeURIComponent(email)}&first_name=${encodeURIComponent(first_name)}&mobile=${encodeURIComponent(mobile)}`;
+        return res.json({
+          status: "success",
+          checkout_url
+        });
+      }
+    } catch (err: any) {
+      console.error("Chapa API payment failure, falling back to simulator:", err.message);
+      const checkout_url = `/checkout-simulator?tx_ref=${tx_ref}&amount=${amount}&email=${encodeURIComponent(email)}&first_name=${encodeURIComponent(first_name)}&mobile=${encodeURIComponent(mobile)}`;
+      return res.json({
+        status: "success",
+        checkout_url,
+        warning: "Running in sandbox simulation"
+      });
+    }
+  });
+
+  // --- API ROUTE: Chapa Payment Verify ---
+  app.post("/api/payments/verify", async (req, res) => {
+    const { tx_ref } = req.body;
+    console.log(`Verifying payment for transaction with ID: ${tx_ref}`);
+    
+    if (!tx_ref) {
+      return res.status(400).json({ status: "error", message: "Missing tx_ref value" });
+    }
+
+    try {
+      const chapaSecretKey = process.env.CHAPA_SECRET_KEY;
+      let isVerified = false;
+
+      if (chapaSecretKey) {
+        const response = await fetch(`https://api.chapa.co/v1/transaction/verify/${tx_ref}`, {
+          method: "GET",
+          headers: {
+            "Authorization": `Bearer ${chapaSecretKey}`
+          }
+        });
+        const data = await response.json();
+        if (data && data.status === "success" && data.data.status === "success") {
+          isVerified = true;
+        }
+      } else {
+        // Direct local validation in simulation
+        isVerified = true;
+      }
+
+      if (isVerified) {
+        if (isDbConnected && pool) {
+          // Log billing transaction and upgrade director
+          await pool.query(`
+            INSERT INTO billing_transactions (tx_ref, directorId, amount, currency, email, status, paymentDate)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+            ON DUPLICATE KEY UPDATE status = 'success'
+          `, [tx_ref, "director-session", 1999, "ETB", "director@ethio.com", "success", new Date().toISOString()]);
+
+          await pool.query(`
+            INSERT INTO directors (id, name, email, companyName, subscriptionTier, paymentVerified)
+            VALUES (?, ?, ?, ?, ?, ?)
+            ON DUPLICATE KEY UPDATE subscriptionTier = 'Premium', paymentVerified = TRUE
+          `, ["director-session", "Director Session", "director@ethio.com", "Ethio Productions", "Premium", 1]);
+        }
+        return res.json({ status: "success", message: "Casting project database unlocked for Premium Directors!" });
+      } else {
+        return res.status(400).json({ status: "failed", message: "Verification failed on Chapa endpoint" });
+      }
+    } catch (err: any) {
+      console.error("Verification endpoint failure:", err);
+      return res.status(500).json({ status: "error", message: err.message });
+    }
+  });
+
+  // --- API ROUTE: Checkout Simulator ---
+  app.get("/checkout-simulator", (req, res) => {
+    const { tx_ref, amount, email, first_name, mobile } = req.query;
+    res.send(`
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <title>Chapa Payment Sandbox Gateway</title>
+        <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet font-sans">
+        <style>
+          body { background-color: #0c0a09; color: #f5f5f4; font-family: system-ui, sans-serif; }
+        </style>
+      </head>
+      <body class="flex items-center justify-center min-h-screen p-4 bg-stone-950">
+        <div class="bg-stone-900 border border-amber-500/20 rounded-3xl p-8 max-w-md w-full shadow-2xl relative overflow-hidden">
+          <div class="absolute -top-12 -right-12 w-40 h-40 bg-amber-500/10 rounded-full blur-3xl"></div>
+          
+          <div class="flex items-center gap-2 mb-6">
+            <span class="w-3 h-3 bg-amber-500 rounded-full animate-pulse"></span>
+            <span class="text-xs font-mono font-bold text-amber-400 uppercase tracking-widest">Chapa Secure Sandbox Gateway</span>
+          </div>
+          
+          <h2 class="text-2xl font-black mb-1 text-white">Chapa Checkouts (Ethiopia)</h2>
+          <p class="text-xs text-stone-400 mb-6">Ethiopian Entertainment Guild Billing Gateway (Simulation Mode)</p>
+          
+          <div class="bg-stone-950 rounded-2xl p-4 border border-stone-850 mb-6 flex flex-col gap-2 font-mono text-xs">
+            <div class="flex justify-between border-b border-stone-800 pb-2 mb-1">
+              <span class="text-stone-500">CLIENT:</span>
+              <span class="font-bold text-white">${first_name || 'Director'} (${email || 'no-email'})</span>
+            </div>
+            <div class="flex justify-between border-b border-stone-800 pb-2 mb-1">
+              <span class="text-stone-500">PHONE:</span>
+              <span class="text-stone-300">${mobile || 'N/A'}</span>
+            </div>
+            <div class="flex justify-between border-b border-stone-800 pb-2 mb-1">
+              <span class="text-stone-500">TRANSACTION ID:</span>
+              <span class="text-stone-300 text-[10px] break-all">${tx_ref || 'N/A'}</span>
+            </div>
+            <div class="flex justify-between text-base font-black text-amber-500 pt-2">
+              <span>TOTAL COST:</span>
+              <span>${amount || '1,999'} ETB</span>
+            </div>
+          </div>
+          
+          <p class="text-xs text-stone-400 mb-6 leading-relaxed">
+            Please select your preferred instant mobile finance conduit to complete the casting workspace authorization.
+          </p>
+          
+          <div class="flex flex-col gap-3 mb-6">
+            <button onclick="pay('telebirr')" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-sm py-3 px-4 rounded-xl transition-all flex items-center justify-between shadow-lg cursor-pointer">
+              <span class="flex items-center gap-2">📱 Pay via Telebirr</span>
+              <span class="text-xs bg-blue-850 px-2 py-0.5 rounded">INSTANT</span>
+            </button>
+            <button onclick="pay('cbebirr')" class="w-full bg-green-750 hover:bg-green-700 text-white font-extrabold text-sm py-3 px-4 rounded-xl transition-all flex items-center justify-between shadow-lg cursor-pointer">
+              <span class="flex items-center gap-2">🏦 CBE Birr (Commercial Bank)</span>
+              <span class="text-xs bg-green-900 px-2 py-0.5 rounded">SECURE</span>
+            </button>
+          </div>
+          
+          <div class="text-center">
+            <button onclick="pay('cancel')" class="text-xs text-stone-550 hover:text-red-400 font-bold transition-colors cursor-pointer">
+              ✕ Cancel Transaction
+            </button>
+          </div>
+        </div>
+        
+        <script>
+          async function pay(method) {
+            if (method === 'cancel') {
+              window.parent.postMessage({ type: 'chapa_payment', status: 'cancelled' }, '*');
+              window.location.href = '/?status=cancelled';
+              return;
+            }
+            
+            // Show loading state
+            document.body.innerHTML = \`
+              <div class="text-center flex flex-col items-center justify-center min-h-screen text-stone-100 bg-stone-950">
+                <div class="w-12 h-12 border-4 border-amber-500 border-t-transparent rounded-full animate-spin mb-4"></div>
+                <h3 class="text-lg font-black text-white">Verifying Transaction with Chapa...</h3>
+                <p class="text-xs text-stone-500">Communicating with the Ethiopian decentralized banking ledger</p>
+              </div>
+            \`;
+            
+            try {
+              const response = await fetch('/api/payments/verify', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ tx_ref: '${tx_ref}' })
+              });
+              const resJson = await response.json();
+              if (resJson.status === 'success') {
+                document.body.innerHTML = \`
+                  <div class="text-center flex flex-col items-center justify-center min-h-screen p-4 text-stone-100 bg-stone-950">
+                    <div class="w-16 h-16 bg-emerald-500 text-zinc-950 rounded-full flex items-center justify-center mb-4 text-3xl font-bold">✓</div>
+                    <h3 class="text-2xl font-black text-white mb-2 font-sans">Payment Verified!</h3>
+                    <p class="text-sm text-stone-400 mb-6 max-w-xs font-sans">Your Premium casting billing subscription has been successfully unlocked.</p>
+                    <button onclick="try { window.parent.postMessage({ type: 'chapa_payment', status: 'success', tx_ref: '${tx_ref}' }, '*'); } catch(e){} window.parent.location.href='/?payment=success&tx_ref=${tx_ref}'" class="bg-amber-500 hover:bg-amber-400 text-zinc-950 font-extrabold text-sm py-3.5 px-6 rounded-xl transition-all cursor-pointer">
+                      Enter Director Suite
+                    </button>
+                  </div>
+                \`;
+              } else {
+                alert('Verification failed: ' + resJson.message);
+              }
+            } catch (err) {
+              alert('Network error connecting to verify API: ' + err.message);
+            }
+          }
+        </script>
+      </body>
+      </html>
+    `);
   });
 
   // --- API ROUTE: Load database ---

@@ -47,7 +47,8 @@ export const DirectorPortal: React.FC = () => {
     toggleActorInLightbox,
     scheduleAudition,
     updateAuditionStatus,
-    addRolesToProject
+    addRolesToProject,
+    isLoading
   } = useCasting();
 
   const [activeTab, setActiveTab] = useState<"search" | "projects" | "ats" | "lightboxes" | "calendar" | "chat">("search");
@@ -84,6 +85,8 @@ export const DirectorPortal: React.FC = () => {
   const [filterAge, setFilterAge] = useState<number | "">("");
   const [filterUnion, setFilterUnion] = useState<string>("All");
   const [filterEthnicity, setFilterEthnicity] = useState<string>("All");
+  const [filterRegion, setFilterRegion] = useState<string>("All");
+  const [filterSubCity, setFilterSubCity] = useState<string>("All");
   const [filterHeightFt, setFilterHeightFt] = useState<number | "">("");
   const [filterSkillQuery, setFilterSkillQuery] = useState("");
   const [filterEyeColor, setFilterEyeColor] = useState("");
@@ -153,6 +156,12 @@ export const DirectorPortal: React.FC = () => {
     }
     if (filterEthnicity !== "All") {
       if (actor.stats.ethnicity !== filterEthnicity) return false;
+    }
+    if (filterRegion !== "All") {
+      if ((actor.stats.region || "Addis Ababa") !== filterRegion) return false;
+    }
+    if (filterRegion === "Addis Ababa" && filterSubCity !== "All") {
+      if ((actor.stats.subCity || "Bole") !== filterSubCity) return false;
     }
     if (filterHeightFt !== "") {
       if (actor.stats.heightFt !== filterHeightFt) return false;
@@ -459,23 +468,23 @@ export const DirectorPortal: React.FC = () => {
   const activeApplications = applications;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-6 text-slate-800">
+    <div className="max-w-7xl mx-auto px-4 py-6 text-zinc-200">
       
       {successTip && (
-        <div className="fixed top-20 right-4 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-2 border border-slate-800">
-          <Sparkles className="w-5 h-5 text-indigo-400 shrink-0" />
+        <div className="fixed top-20 right-4 z-50 bg-zinc-900 border border-zinc-800 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-2">
+          <Sparkles className="w-5 h-5 text-amber-500 shrink-0" />
           <span className="text-sm font-medium">{successTip}</span>
         </div>
       )}
 
       {/* DASHBOARD SUMMARY PANEL */}
-      <div className="bg-slate-900 text-white rounded-2xl p-6 shadow-xs flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-8 text-left border border-slate-800">
+      <div className="bg-zinc-900 text-white rounded-2xl p-6 shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-8 text-left border border-zinc-800">
         <div>
-          <span className="bg-rose-950 text-rose-300 text-xs px-2 py-0.5 rounded-sm font-mono tracking-widest font-bold uppercase mb-1.5 inline-block">
+          <span className="bg-amber-950/40 border border-amber-900/40 text-amber-500 text-xs px-2.5 py-1 rounded-sm font-mono tracking-widest font-bold uppercase mb-1.5 inline-block">
             Casting Desk Terminal
           </span>
-          <h1 className="text-2xl font-black tracking-tight text-white">Director Workspace</h1>
-          <p className="text-slate-400 text-xs mt-1">
+          <h1 className="text-2xl font-black tracking-tight text-white font-sans">Director Workspace</h1>
+          <p className="text-zinc-400 text-xs mt-1">
             Publish project Breakdowns, run advanced query crawls, cluster Lightboxes, and schedule digital callbacks.
           </p>
         </div>
@@ -483,91 +492,91 @@ export const DirectorPortal: React.FC = () => {
         <div className="flex gap-3">
           <button
             onClick={() => setIsProjModalOpen(true)}
-            className="bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl cursor-pointer shadow-md shadow-rose-950/40 inline-flex items-center gap-1.5"
+            className="bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-extrabold px-4.5 py-3 rounded-xl cursor-pointer shadow-lg shadow-amber-500/10 inline-flex items-center gap-1.5 transition-all"
             id="btn-open-project-modal"
           >
-            <Plus className="w-4 h-4" /> Publish Casting Breakthrough
+            <Plus className="w-4 h-4 text-zinc-950" /> Publish Casting Breakdown
           </button>
         </div>
       </div>
 
       {/* TABS SELECTOR */}
-      <div className="flex overflow-x-auto gap-1 border-b border-slate-200 pb-px mb-8 scrollbar-thin">
+      <div className="flex overflow-x-auto gap-1 border-b border-zinc-800 pb-px mb-8 scrollbar-thin">
         <button
           onClick={() => setActiveTab("search")}
-          className={`flex items-center gap-2 px-4 py-2.5 border-b-2 font-semibold text-sm whitespace-nowrap transition-all ${
+          className={`flex items-center gap-2 px-4 py-2.5 border-b-2 font-bold text-xs uppercase tracking-wider whitespace-nowrap transition-all ${
             activeTab === "search"
-              ? "border-rose-600 text-slate-900 bg-rose-50/10"
-              : "border-transparent text-slate-500 hover:text-slate-800"
+              ? "border-amber-500 text-white bg-amber-500/10"
+              : "border-transparent text-zinc-550 hover:text-zinc-200"
           }`}
           id="tab-dir-search"
         >
-          <Search className="w-4 h-4 text-slate-400" />
+          <Search className="w-4 h-4 text-zinc-400" />
           Advanced Talent Crawler
         </button>
         <button
           onClick={() => setActiveTab("ats")}
-          className={`flex items-center gap-2 px-4 py-2.5 border-b-2 font-semibold text-sm whitespace-nowrap transition-all ${
+          className={`flex items-center gap-2 px-4 py-2.5 border-b-2 font-bold text-xs uppercase tracking-wider whitespace-nowrap transition-all ${
             activeTab === "ats"
-              ? "border-rose-600 text-slate-900 bg-rose-50/10"
-              : "border-transparent text-slate-500 hover:text-slate-800"
+              ? "border-amber-500 text-white bg-amber-500/10"
+              : "border-transparent text-zinc-550 hover:text-zinc-200"
           }`}
           id="tab-dir-ats"
         >
-          <Briefcase className="w-4 h-4 text-slate-400" />
+          <Briefcase className="w-4 h-4 text-zinc-400" />
           Casting ATS Tracker
           {applications.filter((a) => a.status === "Applied").length > 0 && (
-            <span className="ml-1 bg-amber-500 text-slate-900 text-[10px] px-1.5 py-0.5 rounded-full font-extrabold pb-0">
+            <span className="ml-1 bg-amber-500 text-zinc-950 text-[10px] px-1.5 py-0.5 rounded-full font-black">
               {applications.filter((a) => a.status === "Applied").length}
             </span>
           )}
         </button>
         <button
           onClick={() => setActiveTab("projects")}
-          className={`flex items-center gap-2 px-4 py-2.5 border-b-2 font-semibold text-sm whitespace-nowrap transition-all ${
+          className={`flex items-center gap-2 px-4 py-2.5 border-b-2 font-bold text-xs uppercase tracking-wider whitespace-nowrap transition-all ${
             activeTab === "projects"
-              ? "border-rose-600 text-slate-900 bg-rose-50/10"
-              : "border-transparent text-slate-500 hover:text-slate-800"
+              ? "border-amber-500 text-white bg-amber-500/10"
+              : "border-transparent text-zinc-550 hover:text-zinc-200"
           }`}
           id="tab-dir-projects"
         >
-          <FileText className="w-4 h-4 text-slate-400" />
+          <FileText className="w-4 h-4 text-zinc-400" />
           Active Breakdowns
         </button>
         <button
           onClick={() => setActiveTab("lightboxes")}
-          className={`flex items-center gap-2 px-4 py-2.5 border-b-2 font-semibold text-sm whitespace-nowrap transition-all ${
+          className={`flex items-center gap-2 px-4 py-2.5 border-b-2 font-bold text-xs uppercase tracking-wider whitespace-nowrap transition-all ${
             activeTab === "lightboxes"
-              ? "border-rose-600 text-slate-900 bg-rose-50/10"
-              : "border-transparent text-slate-500 hover:text-slate-800"
+              ? "border-amber-500 text-white bg-amber-500/10"
+              : "border-transparent text-zinc-550 hover:text-zinc-200"
           }`}
           id="tab-dir-lightboxes"
         >
-          <FolderHeart className="w-4 h-4 text-slate-400" />
+          <FolderHeart className="w-4 h-4 text-zinc-400" />
           Lightlists Favorites
         </button>
         <button
           onClick={() => setActiveTab("calendar")}
-          className={`flex items-center gap-2 px-4 py-2.5 border-b-2 font-semibold text-sm whitespace-nowrap transition-all ${
+          className={`flex items-center gap-2 px-4 py-2.5 border-b-2 font-bold text-xs uppercase tracking-wider whitespace-nowrap transition-all ${
             activeTab === "calendar"
-              ? "border-rose-600 text-slate-900 bg-rose-50/10"
-              : "border-transparent text-slate-500 hover:text-slate-800"
+              ? "border-amber-500 text-white bg-amber-500/10"
+              : "border-transparent text-zinc-550 hover:text-zinc-200"
           }`}
           id="tab-dir-calendar"
         >
-          <Calendar className="w-4 h-4 text-slate-400" />
+          <Calendar className="w-4 h-4 text-zinc-400" />
           Casting Call Calendars
         </button>
         <button
           onClick={() => setActiveTab("chat")}
-          className={`flex items-center gap-2 px-4 py-2.5 border-b-2 font-semibold text-sm whitespace-nowrap transition-all ${
+          className={`flex items-center gap-2 px-4 py-2.5 border-b-2 font-bold text-xs uppercase tracking-wider whitespace-nowrap transition-all ${
             activeTab === "chat"
-              ? "border-rose-600 text-slate-900 bg-rose-50/10"
-              : "border-transparent text-slate-500 hover:text-slate-800"
+              ? "border-amber-500 text-white bg-amber-500/10"
+              : "border-transparent text-zinc-550 hover:text-zinc-200"
           }`}
           id="tab-dir-chat"
         >
-          <MessageSquare className="w-4 h-4 text-slate-400" />
+          <MessageSquare className="w-4 h-4 text-zinc-400" />
           Private Safe Chat
         </button>
       </div>
@@ -580,20 +589,20 @@ export const DirectorPortal: React.FC = () => {
           
           {/* SEARCH FILTERS MATRIX PANEL */}
           <div className="lg:col-span-3 flex flex-col gap-4">
-            <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-2xs">
-              <div className="flex items-center gap-2 mb-4 text-slate-800 pb-3 border-b border-slate-100">
-                <SlidersHorizontal className="w-4 h-4 text-rose-500" />
-                <h3 className="font-bold text-sm tracking-tight uppercase">Crawl Filter metrics</h3>
+            <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 shadow-xl">
+              <div className="flex items-center gap-2 mb-4 text-white pb-3 border-b border-zinc-800">
+                <SlidersHorizontal className="w-4 h-4 text-amber-500" />
+                <h3 className="font-extrabold text-xs tracking-wider uppercase text-zinc-100">Crawl Filter metrics</h3>
               </div>
 
               <div className="flex flex-col gap-4">
                 
                 {/* Playable Age Search */}
                 <div>
-                  <label className="text-[10px] font-bold text-slate-500 uppercase block mb-1">Target Character Age</label>
+                  <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-wide block mb-1">Target Character Age</label>
                   <input
                     type="number"
-                    className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-xs focus:bg-white"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-2.5 text-xs text-white focus:border-amber-500 outline-none transition-colors"
                     placeholder="Enter spec. age (e.g. 29)"
                     value={filterAge}
                     onChange={(e) => setFilterAge(e.target.value === "" ? "" : parseInt(e.target.value, 10))}
@@ -603,9 +612,9 @@ export const DirectorPortal: React.FC = () => {
 
                 {/* Union status */}
                 <div>
-                  <label className="text-[10px] font-bold text-slate-500 uppercase block mb-1">Union Status</label>
+                  <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-wide block mb-1">Union Status</label>
                   <select
-                    className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-xs"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-2.5 text-xs text-white focus:border-amber-500 outline-none transition-colors"
                     value={filterUnion}
                     onChange={(e) => setFilterUnion(e.target.value)}
                     id="search-filter-union"
@@ -620,14 +629,15 @@ export const DirectorPortal: React.FC = () => {
 
                 {/* Ethnicity look */}
                 <div>
-                  <label className="text-[10px] font-bold text-slate-500 uppercase block mb-1">Ethnicity / Look</label>
+                  <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-wide block mb-1">Ethnicity / Look</label>
                   <select
-                    className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-xs"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-2.5 text-xs text-white focus:border-amber-500 outline-none transition-colors"
                     value={filterEthnicity}
                     onChange={(e) => setFilterEthnicity(e.target.value)}
                     id="search-filter-ethnicity"
                   >
                     <option value="All">All Looks</option>
+                    <option value="Ethiopian">Ethiopian</option>
                     <option value="Caucasian">Caucasian</option>
                     <option value="Black / African Descent">Black / African Descent</option>
                     <option value="Asian / East Asian">Asian / East Asian</option>
@@ -636,14 +646,51 @@ export const DirectorPortal: React.FC = () => {
                   </select>
                 </div>
 
+                {/* Ethiopian Region */}
+                <div>
+                  <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-wide block mb-1">Ethiopian Region/City</label>
+                  <select
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-2.5 text-xs text-white focus:border-amber-500 outline-none transition-colors animate-fadeIn"
+                    value={filterRegion}
+                    onChange={(e) => {
+                      setFilterRegion(e.target.value);
+                      setFilterSubCity("All");
+                    }}
+                    id="search-filter-region"
+                  >
+                    <option value="All">All Regions</option>
+                    {["Addis Ababa", "Hawassa", "Adama", "Bahir Dar", "Dire Dawa", "Jimma", "Mekelle", "Gondar"].map((r) => (
+                      <option key={r} value={r}>{r}</option>
+                    ))}
+                  </select>
+                </div>
+
+                {/* Addis Ababa Sub City */}
+                {filterRegion === "Addis Ababa" && (
+                  <div>
+                    <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-wide block mb-1">Addis Sub-City</label>
+                    <select
+                      className="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-2.5 text-xs text-white focus:border-amber-500 outline-none transition-colors animate-fadeIn"
+                      value={filterSubCity}
+                      onChange={(e) => setFilterSubCity(e.target.value)}
+                      id="search-filter-subcity"
+                    >
+                      <option value="All">All Sub-cities</option>
+                      {["Bole", "Kirkos", "Yeka", "Arada", "Lideta", "Nifas Silk-Lafto", "Gullele", "Addis Ketema", "Kolfe Keranio", "Akaki Kality"].map((sc) => (
+                        <option key={sc} value={sc}>{sc} Sub-city</option>
+                      ))}
+                    </select>
+                  </div>
+                )}
+
                 {/* Height feet */}
                 <div>
-                  <label className="text-[10px] font-bold text-slate-500 uppercase block mb-1">Min Height (Ft)</label>
+                  <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-wide block mb-1">Min Height (Ft)</label>
                   <input
                     type="number"
                     min={4}
                     max={7}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-xs focus:bg-white"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-2.5 text-xs text-white focus:border-amber-500 outline-none transition-colors"
                     placeholder="e.g. 6"
                     value={filterHeightFt}
                     onChange={(e) => setFilterHeightFt(e.target.value === "" ? "" : parseInt(e.target.value, 10))}
@@ -654,10 +701,10 @@ export const DirectorPortal: React.FC = () => {
                 {/* Eye and Hair color */}
                 <div className="grid grid-cols-2 gap-2">
                   <div>
-                    <label className="text-[10px] font-bold text-slate-500 uppercase block mb-1">Eye Color</label>
+                    <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-wide block mb-1">Eye Color</label>
                     <input
                       type="text"
-                      className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-xs focus:bg-white"
+                      className="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-2.5 text-xs text-white focus:border-amber-500 outline-none transition-colors"
                       placeholder="e.g. Green"
                       value={filterEyeColor}
                       onChange={(e) => setFilterEyeColor(e.target.value)}
@@ -665,10 +712,10 @@ export const DirectorPortal: React.FC = () => {
                     />
                   </div>
                   <div>
-                    <label className="text-[10px] font-bold text-slate-500 uppercase block mb-1">Hair Color</label>
+                    <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-wide block mb-1">Hair Color</label>
                     <input
                       type="text"
-                      className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-xs"
+                      className="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-2.5 text-xs text-white focus:border-amber-500 outline-none transition-colors"
                       placeholder="e.g. Red"
                       value={filterHairColor}
                       onChange={(e) => setFilterHairColor(e.target.value)}
@@ -679,12 +726,12 @@ export const DirectorPortal: React.FC = () => {
 
                 {/* Skill input */}
                 <div>
-                  <label className="text-[10px] font-bold text-slate-500 uppercase block mb-1">
+                  <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-wide block mb-1">
                     Special skills & Accents key
                   </label>
                   <input
                     type="text"
-                    className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-xs focus:bg-white"
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-2.5 text-xs text-white focus:border-amber-500 outline-none transition-colors"
                     placeholder="e.g., Violin, German, Combat"
                     value={filterSkillQuery}
                     onChange={(e) => setFilterSkillQuery(e.target.value)}
@@ -703,7 +750,7 @@ export const DirectorPortal: React.FC = () => {
                     setFilterEyeColor("");
                     setFilterHairColor("");
                   }}
-                  className="mt-2 text-center text-xs text-slate-500 hover:text-rose-600 transition-colors cursor-pointer block font-semibold"
+                  className="mt-2 text-center text-xs text-zinc-500 hover:text-amber-500 transition-colors cursor-pointer block font-bold"
                 >
                   Reset Crawl Matrix
                 </button>
@@ -714,17 +761,17 @@ export const DirectorPortal: React.FC = () => {
           {/* TALENT RESULT LIST (BENTO GRID CARD LAYOUT) */}
           <div className="lg:col-span-9 flex flex-col gap-4">
             {/* AI Vector Match Controller Widget */}
-            <div className="bg-slate-900 text-white rounded-2xl p-5 shadow-sm border border-slate-800 text-left">
+            <div className="bg-zinc-900 text-white rounded-2xl p-5 shadow-xl border border-zinc-800 text-left">
               <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div className="flex items-center gap-3">
-                  <div className="p-2.5 bg-rose-950 rounded-xl">
-                    <Sparkles className="w-5 h-5 text-rose-400 shrink-0" />
+                  <div className="p-2.5 bg-amber-950/40 border border-amber-900/30 rounded-xl">
+                    <Sparkles className="w-5 h-5 text-amber-500 shrink-0" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-sm tracking-tight text-white flex items-center gap-2">
+                    <h3 className="font-extrabold text-sm tracking-tight text-white flex items-center gap-2">
                       AI Matrix Vector Matcher
                     </h3>
-                    <p className="text-[11px] text-slate-400 mt-0.5 max-w-lg">
+                    <p className="text-[11px] text-zinc-400 mt-0.5 max-w-lg">
                       Compare target breakdowns with candidate physical matrices, special accents, and audio-to-text transcription records using Gemini.
                     </p>
                   </div>
@@ -732,7 +779,7 @@ export const DirectorPortal: React.FC = () => {
 
                 <div className="flex items-center gap-2 w-full sm:w-auto shrink-0 self-end">
                   <select
-                    className="bg-slate-800 border border-slate-700 text-xs text-white rounded-xl px-3.5 py-2.5 outline-none focus:ring-1 focus:ring-rose-500 w-full sm:w-56"
+                    className="bg-zinc-950 border border-zinc-850 text-xs text-white rounded-xl px-3.5 py-2.5 outline-none focus:ring-1 focus:ring-amber-500 w-full sm:w-56"
                     value={selectedMatchRoleId}
                     onChange={(e) => setSelectedMatchRoleId(e.target.value)}
                     id="select-ai-match-role"
@@ -750,12 +797,12 @@ export const DirectorPortal: React.FC = () => {
                   <button
                     onClick={() => handleComputeMatches(selectedMatchRoleId)}
                     disabled={!selectedMatchRoleId || isComputingMatches}
-                    className={`text-xs font-bold px-4 py-2.5 rounded-xl flex items-center gap-1.5 transition-colors shrink-0 cursor-pointer ${
+                    className={`text-xs font-black px-4 py-2.5 rounded-xl flex items-center gap-1.5 transition-all shrink-0 cursor-pointer duration-200 ${
                       !selectedMatchRoleId
-                        ? "bg-slate-800 text-slate-500 cursor-not-allowed"
+                        ? "bg-zinc-800 text-zinc-600 cursor-not-allowed"
                         : isComputingMatches
-                        ? "bg-rose-950 text-rose-300 animate-pulse"
-                        : "bg-rose-600 hover:bg-rose-500 text-white"
+                        ? "bg-amber-950/40 border border-amber-900/30 text-amber-500 animate-pulse"
+                        : "bg-amber-500 hover:bg-amber-400 text-zinc-950 hover:scale-[1.02]"
                     }`}
                     id="btn-trigger-ai-match"
                   >
@@ -765,7 +812,7 @@ export const DirectorPortal: React.FC = () => {
               </div>
 
               {selectedMatchRoleId && (
-                <div className="mt-4 pt-3 border-t border-slate-800 text-xs text-slate-300">
+                <div className="mt-4 pt-3 border-t border-zinc-800 text-xs text-zinc-300">
                   {(() => {
                     let rObj: Role | undefined;
                     pSlice: for (const p of projects) {
@@ -777,11 +824,11 @@ export const DirectorPortal: React.FC = () => {
                     }
                     return rObj ? (
                       <div>
-                        <span className="font-mono text-[9px] text-rose-400 font-bold uppercase tracking-wider block mb-0.5">
+                        <span className="font-mono text-[9px] text-amber-500 font-bold uppercase tracking-wider block mb-0.5">
                           Extracted Target Breakdown
                         </span>
-                        <p className="italic text-slate-400">"{rObj.description}"</p>
-                        <p className="font-bold text-[10px] text-indigo-300 mt-1">
+                        <p className="italic text-zinc-400">"{rObj.description}"</p>
+                        <p className="font-bold text-[10px] text-amber-400 mt-1">
                           Playable Age Spec: {rObj.characterAgeMin} - {rObj.characterAgeMax} | Skills Needed: {rObj.requiredSkills.join(", ")}
                         </p>
                       </div>
@@ -791,20 +838,31 @@ export const DirectorPortal: React.FC = () => {
               )}
             </div>
 
-            <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-2xs">
+            <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 shadow-xl">
               <div className="flex justify-between items-center mb-6">
                 <div>
-                  <h2 className="text-base font-bold text-slate-900">
+                  <h2 className="text-base font-black text-white">
                     Matches Encountered ({filteredActors.length})
                   </h2>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-zinc-400">
                     Profiles automatically synchronized from verified agents.
                   </p>
                 </div>
               </div>
 
-              {filteredActors.length === 0 ? (
-                <div className="border border-slate-150 border-dashed rounded-xl p-12 text-center text-slate-400">
+              {isLoading ? (
+                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                  {[1, 2, 3].map((n) => (
+                    <div key={n} className="border border-zinc-800 rounded-xl overflow-hidden bg-zinc-900/50 p-4 animate-pulse flex flex-col gap-3">
+                      <div className="aspect-[4/5] bg-zinc-850 rounded-lg w-full" />
+                      <div className="h-5 bg-zinc-850 rounded w-1/3" />
+                      <div className="h-3 bg-zinc-850 rounded w-3/4" />
+                      <div className="h-3 bg-zinc-850 rounded w-2/3" />
+                    </div>
+                  ))}
+                </div>
+              ) : filteredActors.length === 0 ? (
+                <div className="border border-zinc-800 border-dashed rounded-xl p-12 text-center text-zinc-500 bg-zinc-900/20">
                   No registered target profiles match your advanced search crawl criteria.
                 </div>
               ) : (
@@ -812,10 +870,10 @@ export const DirectorPortal: React.FC = () => {
                   {filteredActors.map((act) => (
                     <div
                       key={act.id}
-                      className="border border-slate-200 rounded-xl overflow-hidden bg-slate-50/20 hover:bg-white hover:border-slate-350 hover:shadow-sm transition-all flex flex-col h-full text-left"
+                      className="border border-zinc-805 rounded-xl overflow-hidden bg-zinc-950 hover:bg-zinc-900 hover:border-amber-550/40 hover:shadow-xl hover:shadow-amber-500/5 transition-all duration-300 flex flex-col h-full text-left"
                     >
                       {/* Photo card holder */}
-                      <div className="relative aspect-[4/5] bg-slate-200 overflow-hidden group">
+                      <div className="relative aspect-[4/5] bg-zinc-900 overflow-hidden group">
                         <img
                           src={act.avatar || act.photos[0]}
                           alt={act.name}
@@ -824,11 +882,11 @@ export const DirectorPortal: React.FC = () => {
                         
                         {/* Status overlays */}
                         <div className="absolute top-2 right-2 flex flex-col gap-1.5 items-end">
-                          <span className="bg-slate-950/80 backdrop-blur-xs text-white text-[9px] font-mono px-2 py-0.5 rounded font-bold uppercase">
+                          <span className="bg-zinc-950/90 border border-zinc-800 backdrop-blur-sm text-zinc-300 text-[9px] font-mono px-2 py-0.5 rounded font-bold uppercase">
                             {act.stats.unionStatus}
                           </span>
                           {act.showreels.length > 0 && (
-                            <span className="bg-rose-600 font-bold uppercase text-[8px] tracking-wider text-white px-1.5 py-0.5 rounded flex items-center gap-0.5">
+                            <span className="bg-amber-500 text-zinc-950 font-black uppercase text-[8px] tracking-wider px-1.5 py-0.5 rounded flex items-center gap-0.5 shadow-sm">
                               <Play className="w-2.5 h-2.5 fill-current" /> reel
                             </span>
                           )}
@@ -837,12 +895,12 @@ export const DirectorPortal: React.FC = () => {
                         {/* AI Match Overlay Badge */}
                         {aiMatches[act.id] && (
                           <div className="absolute top-2 left-2 flex flex-col gap-1 items-start z-10">
-                            <span className="bg-gradient-to-r from-rose-600 to-indigo-600 text-white text-[10px] font-black tracking-wider px-2 py-1 rounded shadow-md flex items-center gap-1">
+                            <span className="bg-amber-500 text-zinc-950 text-[10px] font-black tracking-wider px-2 py-1 rounded shadow-md flex items-center gap-1">
                               ★ {aiMatches[act.id].score}% AI Match
                             </span>
                             <button
                               onClick={() => setActiveMatchRationaleId(activeMatchRationaleId === act.id ? null : act.id)}
-                              className="bg-slate-950/90 text-slate-200 text-[8px] font-bold px-1.5 py-0.5 rounded uppercase border border-slate-700/50 hover:bg-slate-900 mt-1 cursor-pointer"
+                              className="bg-zinc-950/90 text-zinc-300 text-[8px] font-bold px-1.5 py-0.5 rounded uppercase border border-zinc-800 hover:bg-zinc-900 mt-1 cursor-pointer"
                             >
                               {activeMatchRationaleId === act.id ? "Hide details" : "Why this score?"}
                             </button>
@@ -850,10 +908,10 @@ export const DirectorPortal: React.FC = () => {
                         )}
 
                         {/* Hover Overlay Button to inspect */}
-                        <div className="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-4">
+                        <div className="absolute inset-0 bg-zinc-950/45 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-4">
                           <button
                             onClick={() => setSelectedActorForPreview(act)}
-                            className="bg-white hover:bg-rose-600 hover:text-white text-slate-950 font-bold text-xs py-2 px-4 rounded-xl shadow-md transition-all cursor-pointer"
+                            className="bg-white hover:bg-amber-500 hover:text-zinc-950 text-zinc-950 font-black text-xs py-2.5 px-4 rounded-xl shadow-lg transition-all cursor-pointer"
                             id={`btn-view-profile-${act.id}`}
                           >
                             Inspect Digital Resume
@@ -863,47 +921,47 @@ export const DirectorPortal: React.FC = () => {
 
                       {/* AI Reasoning Panel overlay inline */}
                       {activeMatchRationaleId === act.id && aiMatches[act.id] && (
-                        <div className="bg-indigo-950 text-indigo-100 p-3 text-[11px] leading-relaxed border-b border-indigo-900">
-                          <p className="font-bold text-indigo-400 flex items-center gap-1 uppercase text-[9px]">
+                        <div className="bg-amber-950/10 text-zinc-200 p-4 text-[11px] leading-relaxed border-b border-amber-900/35">
+                          <p className="font-extrabold text-amber-500 flex items-center gap-1 uppercase text-[9px]">
                             <Sparkles className="w-3.5 h-3.5" /> Gemini Match Diagnostics
                           </p>
-                          <p className="mt-1">{aiMatches[act.id].reasoning}</p>
+                          <p className="mt-1 leading-relaxed text-zinc-300">{aiMatches[act.id].reasoning}</p>
                         </div>
                       )}
 
                       {/* Info segment */}
                       <div className="p-4 flex-1 flex flex-col gap-2">
                         <div>
-                          <h4 className="font-bold text-sm text-slate-950 leading-tight">
+                          <h4 className="font-black text-sm text-white leading-tight">
                             {act.name}
                           </h4>
-                          <span className="text-[10px] text-slate-400 font-medium">
+                          <span className="text-[10px] text-amber-500 font-mono font-bold uppercase tracking-wider block mt-0.5">
                             {act.title}
                           </span>
                         </div>
 
                         {/* Key Attributes row */}
-                        <div className="bg-slate-50 border border-slate-100 p-2 rounded-lg text-[10px] grid grid-cols-3 gap-2 text-slate-500 font-semibold leading-tight mt-1">
+                        <div className="bg-zinc-900 border border-zinc-800 p-2.5 rounded-xl text-[10px] grid grid-cols-3 gap-2 text-zinc-400 font-semibold leading-tight mt-1">
                           <div className="text-left">
-                            <span className="text-[9px] text-slate-400 block font-normal">AGE</span>
-                            <span className="text-slate-700">{act.stats.playableAgeMin}-{act.stats.playableAgeMax}</span>
+                            <span className="text-[8px] text-zinc-500 block uppercase font-mono">AGE</span>
+                            <span className="text-zinc-200 font-bold">{act.stats.playableAgeMin}-{act.stats.playableAgeMax}</span>
                           </div>
                           <div className="text-left">
-                            <span className="text-[9px] text-slate-400 block font-normal">HEIGHT</span>
-                            <span className="text-slate-700">{act.stats.heightFt}'{act.stats.heightIn}"</span>
+                            <span className="text-[8px] text-zinc-500 block uppercase font-mono">HEIGHT</span>
+                            <span className="text-zinc-200 font-bold">{act.stats.heightFt}'{act.stats.heightIn}"</span>
                           </div>
                           <div className="text-left">
-                            <span className="text-[9px] text-slate-400 block font-normal">LOOK</span>
-                            <span className="text-slate-700 truncate block">{act.stats.ethnicity.split(" ")[0]}</span>
+                            <span className="text-[8px] text-zinc-500 block uppercase font-mono">LOOK</span>
+                            <span className="text-zinc-200 font-bold truncate block">{act.stats.ethnicity.split(" ")[0]}</span>
                           </div>
                         </div>
 
                         {/* Talent chips */}
-                        <div className="flex flex-wrap gap-1 mt-auto pt-2 border-t border-slate-100">
+                        <div className="flex flex-wrap gap-1 mt-auto pt-2 border-t border-zinc-900">
                           {act.stats.specialTalents.slice(0, 3).map((t, tid) => (
                             <span
                               key={tid}
-                              className="bg-slate-100 text-slate-600 text-[9px] px-1.5 py-0.5 rounded-sm truncate max-w-[90px]"
+                              className="bg-zinc-900 border border-zinc-800/80 text-zinc-300 text-[9px] px-1.5 py-0.5 rounded-sm truncate max-w-[95px]"
                             >
                               {t}
                             </span>
@@ -914,15 +972,15 @@ export const DirectorPortal: React.FC = () => {
                         {selectedMatchRoleId && aiMatches[act.id] && (
                           <button
                             onClick={() => startAutomatedOutreach(act, selectedMatchRoleId)}
-                            className="bg-gradient-to-r from-rose-600 to-indigo-600 hover:from-rose-500 hover:to-indigo-505 text-white font-bold text-[10px] py-2 px-3 rounded-lg text-center cursor-pointer transition-colors w-full mt-2 inline-flex items-center justify-center gap-1.5"
+                            className="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-zinc-950 font-black text-[10px] py-2 px-3 rounded-xl text-center cursor-pointer transition-all duration-200 w-full mt-2 inline-flex items-center justify-center gap-1.5"
                             id={`btn-ai-outreach-${act.id}`}
                           >
-                            <Sparkles className="w-3.5 h-3.5 fill-current" /> Dispatch Callback outreach
+                            <Sparkles className="w-3.5 h-3.5 text-zinc-950 fill-current" /> Dispatch Callback outreach
                           </button>
                         )}
 
                         {/* Action shortcuts */}
-                        <div className="grid grid-cols-2 gap-2 mt-2 pt-2 border-t border-slate-100/50">
+                        <div className="grid grid-cols-2 gap-2 mt-2 pt-2 border-t border-zinc-900">
                           {/* Lightbox toggle option */}
                           <select
                             onChange={(e) => {
@@ -932,7 +990,7 @@ export const DirectorPortal: React.FC = () => {
                                 e.target.value = ""; //reset
                               }
                             }}
-                            className="bg-white border border-slate-200 text-slate-700 text-[10px] font-bold p-1 rounded-md text-center focus:outline-none focus:border-slate-400"
+                            className="bg-zinc-950 border border-zinc-800 text-zinc-300 text-[10px] font-bold p-1 rounded-md text-center focus:outline-none focus:border-amber-500 focus:text-white"
                             id={`select-add-lightbox-${act.id}`}
                           >
                             <option value="">☆ Add Favorites</option>
@@ -948,7 +1006,7 @@ export const DirectorPortal: React.FC = () => {
                               setActiveChatActorId(act.id);
                               setQuickChatText("");
                             }}
-                            className="bg-slate-900 hover:bg-slate-800 text-white font-bold text-[10px] p-1.5 rounded-md text-center cursor-pointer transition-colors"
+                            className="bg-zinc-900 hover:bg-zinc-800 text-amber-500 border border-zinc-800 font-bold text-[10px] p-1.5 rounded-md text-center cursor-pointer transition-all"
                             id={`btn-quick-chat-${act.id}`}
                           >
                             💬 Send Message

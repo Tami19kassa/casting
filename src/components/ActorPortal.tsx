@@ -128,19 +128,21 @@ export const ActorPortal: React.FC = () => {
   const [selfTapeUrlInput, setSelfTapeUrlInput] = useState("");
 
   // Stats Form state
-  const [statsForm, setStatsForm] = useState(actor?.stats || {
-    playableAgeMin: 18,
-    playableAgeMax: 25,
-    heightFt: 5,
-    heightIn: 8,
-    eyeColor: "Brown",
-    hairColor: "Brown",
-    bodyType: "Average",
-    ethnicity: "",
-    unionStatus: "Non-Union",
-    languages: ["English"],
-    accents: [],
-    specialTalents: []
+  const [statsForm, setStatsForm] = useState({
+    playableAgeMin: actor?.stats?.playableAgeMin ?? 18,
+    playableAgeMax: actor?.stats?.playableAgeMax ?? 28,
+    heightFt: actor?.stats?.heightFt ?? 5,
+    heightIn: actor?.stats?.heightIn ?? 6,
+    eyeColor: actor?.stats?.eyeColor ?? "Brown",
+    hairColor: actor?.stats?.hairColor ?? "Black",
+    bodyType: actor?.stats?.bodyType ?? "Average",
+    ethnicity: actor?.stats?.ethnicity ?? "Ethiopian",
+    unionStatus: actor?.stats?.unionStatus ?? "Non-Union",
+    languages: actor?.stats?.languages ?? ["Amharic"],
+    accents: actor?.stats?.accents ?? ["Ethiopian Accent"],
+    specialTalents: actor?.stats?.specialTalents ?? [],
+    region: actor?.stats?.region ?? "Addis Ababa",
+    subCity: actor?.stats?.subCity ?? "Bole"
   });
 
   // Rep Form state
@@ -588,11 +590,11 @@ export const ActorPortal: React.FC = () => {
             <p className="text-zinc-400 text-xs md:text-sm leading-relaxed max-w-3xl">
               Professional Screen acting specialist with over 8 years in commercial feature films, television, and vocal narrations. Trained in {actor.stats.specialTalents.join(", ")}. Capable of delivering raw visceral performances on command.
             </p>
-            <div className="flex flex-wrap gap-x-6 gap-y-1.5 text-[10px] text-zinc-500 font-mono mt-2 font-bold uppercase tracking-wider">
+            <div className="flex flex-wrap gap-x-6 gap-y-1.5 text-[10px] text-zinc-500 font-mono mt-2 font-bold uppercase tracking-wider font-mono">
               <span>📧 email: {actor.email}</span>
-              <span>📞 wire: {actor.phone}</span>
-              <span>📍 casting: Los Angeles Territory</span>
-              <span className="text-amber-500">✓ Agency represented</span>
+              <span>📞 wire: {actor.phone || "+2519xxxxxxxx"}</span>
+              <span>📍 Location: {actor.stats.region || "Addis Ababa"}{actor.stats.subCity ? ` (${actor.stats.subCity})` : ""}</span>
+              <span className="text-amber-500">✓ Guild Certified</span>
             </div>
           </div>
         </div>
@@ -1217,6 +1219,40 @@ export const ActorPortal: React.FC = () => {
                   }
                   id="input-stat-talents"
                 />
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
+                <div>
+                  <label className="text-xs font-bold text-zinc-400 uppercase block mb-1">
+                    Ethiopian Region / City
+                  </label>
+                  <select
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-3 text-sm text-zinc-200 outline-none"
+                    value={statsForm.region || "Addis Ababa"}
+                    onChange={(e) => setStatsForm({ ...statsForm, region: e.target.value })}
+                  >
+                    {["Addis Ababa", "Hawassa", "Adama", "Bahir Dar", "Dire Dawa", "Jimma", "Mekelle", "Gondar"].map((r) => (
+                      <option key={r} value={r}>{r}</option>
+                    ))}
+                  </select>
+                </div>
+
+                {(statsForm.region === "Addis Ababa" || !statsForm.region) && (
+                  <div>
+                    <label className="text-xs font-bold text-zinc-400 uppercase block mb-1">
+                      Addis Ababa Sub-City
+                    </label>
+                    <select
+                      className="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-3 text-sm text-zinc-200 outline-none"
+                      value={statsForm.subCity || "Bole"}
+                      onChange={(e) => setStatsForm({ ...statsForm, subCity: e.target.value })}
+                    >
+                      {["Bole", "Kirkos", "Yeka", "Arada", "Lideta", "Nifas Silk-Lafto", "Gullele", "Addis Ketema", "Kolfe Keranio", "Akaki Kality"].map((sc) => (
+                        <option key={sc} value={sc}>{sc} Sub-city</option>
+                      ))}
+                    </select>
+                  </div>
+                )}
               </div>
             </div>
 

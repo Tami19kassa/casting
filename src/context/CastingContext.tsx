@@ -18,6 +18,13 @@ import {
   ActorStats
 } from "../types";
 
+export interface DBOptions {
+  userTypes: { id: string; label: string; icon: string }[];
+  regions: string[];
+  subCities: string[];
+  languages: string[];
+}
+
 interface CastingContextType {
   role: "actor" | "director";
   setRole: (role: "actor" | "director") => void;
@@ -29,9 +36,11 @@ interface CastingContextType {
   messages: Message[];
   lightboxes: Lightbox[];
   auditions: AuditionSession[];
+  isLoading: boolean;
+  options: DBOptions;
   
   // Actor Actions
-  createActor: (profileData: Pick<ActorProfile, "name" | "email">) => void;
+  createActor: (profileData: Pick<ActorProfile, "name" | "email"> & { avatar?: string; phone?: string; region?: string; subCity?: string; languages?: string[]; playableAgeMin?: number; playableAgeMax?: number; specialTalents?: string[] }) => void;
   updateProfile: (profile: Partial<ActorProfile>) => void;
   updateStats: (stats: ActorStats) => void;
   addCredit: (credit: Omit<Credit, "id">) => void;
@@ -476,6 +485,16 @@ export const CastingProvider: React.FC<{ children: React.ReactNode }> = ({ child
   });
 
   const [dbStatus, setDbStatus] = useState<{ isConnected: boolean; host: string; database: string; mode: string } | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [options, setOptions] = useState<DBOptions>({
+    userTypes: [
+      { id: "actor", label: "Represented Actor", icon: "User" },
+      { id: "director", label: "Casting Director", icon: "Building" }
+    ],
+    regions: ["Addis Ababa", "Hawassa", "Adama", "Bahir Dar", "Dire Dawa", "Jimma", "Mekelle", "Gondar"],
+    subCities: ["Bole", "Kirkos", "Yeka", "Arada", "Lideta", "Nifas Silk-Lafto", "Gullele", "Addis Ketema", "Kolfe Keranio", "Akaki Kality"],
+    languages: ["Amharic", "Afaan Oromoo", "Tigrinya", "Somali", "Sidama", "Wolaytta", "Gurage", "English"]
+  });
 
   const fetchDbStatus = async () => {
     try {
@@ -492,8 +511,21 @@ export const CastingProvider: React.FC<{ children: React.ReactNode }> = ({ child
   // Fetch full state from TiDB on mount
   useEffect(() => {
     const loadStateFromApi = async () => {
+      setIsLoading(true);
       try {
         await fetchDbStatus();
+        
+        // Fetch dynamic options directly from the database layer
+        try {
+          const optionsRes = await fetch("/api/options");
+          const optionsData = await optionsRes.json();
+          if (optionsData && optionsData.subCities) {
+            setOptions(optionsData);
+          }
+        } catch (optionsErr) {
+          console.error("Failed to load options from DB, keeping default schema:", optionsErr);
+        }
+
         const res = await fetch("/api/db/load");
         const data = await res.json();
         if (data && (data.status === "success" || data.status === "fallback")) {
@@ -509,6 +541,7 @@ export const CastingProvider: React.FC<{ children: React.ReactNode }> = ({ child
         console.error("CastingProvider Warning: Couldn't sync to TiDB Cloud starting backup.", err);
       } finally {
         isInitialLoadRef.current = false;
+        setIsLoading(false);
       }
     };
     loadStateFromApi();
@@ -562,31 +595,33 @@ export const CastingProvider: React.FC<{ children: React.ReactNode }> = ({ child
   }, [auditions]);
 
   // Actor Actions
-  const createActor = (profileData: Pick<ActorProfile, "name" | "email">) => {
+  const createActor = (profileData: Pick<ActorProfile, "name" | "email"> & { avatar?: string; phone?: string; region?: string; subCity?: string; languages?: string[]; playableAgeMin?: number; playableAgeMax?: number; specialTalents?: string[] }) => {
     const newActorId = `actor-${Date.now()}`;
     const newActor: ActorProfile = {
       id: newActorId,
       name: profileData.name,
-      title: "New Talent",
+      title: "New Talent Profile",
       email: profileData.email,
-      phone: "",
-      avatar: "https://images.unsplash.com/photo-1511367461989-f85a21fda167?auto=format&fit=crop&w=300&h=300",
+      phone: profileData.phone || "",
+      avatar: profileData.avatar || "https://images.unsplash.com/photo-1511367461989-f85a21fda167?auto=format&fit=crop&w=300&h=300",
       photos: [],
       showreels: [],
       audioClips: [],
       stats: {
-        playableAgeMin: 18,
-        playableAgeMax: 25,
+        playableAgeMin: profileData.playableAgeMin ?? 18,
+        playableAgeMax: profileData.playableAgeMax ?? 25,
         heightFt: 5,
         heightIn: 8,
         eyeColor: "Brown",
-        hairColor: "Brown",
+        hairColor: "Black",
         bodyType: "Average",
-        ethnicity: "",
+        ethnicity: "Ethiopian",
         unionStatus: "Non-Union",
-        languages: ["English"],
-        accents: [],
-        specialTalents: []
+        languages: profileData.languages || ["Amharic"],
+        accents: ["Ethiopian Accent"],
+        specialTalents: profileData.specialTalents || [],
+        region: profileData.region || "Addis Ababa",
+        subCity: profileData.subCity || "Bole"
       },
       credits: [],
       representation: {
@@ -1020,7 +1055,9 @@ export const CastingProvider: React.FC<{ children: React.ReactNode }> = ({ child
         scheduleAudition,
         updateAuditionStatus,
         dbStatus,
-        refreshDbStatus: fetchDbStatus
+        refreshDbStatus: fetchDbStatus,
+        isLoading,
+        options
       }}
     >
       {children}
